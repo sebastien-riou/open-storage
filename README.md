@@ -1,6 +1,6 @@
 # open-storage
 
-Encrypted, distributed storage for the masses: your devices, kept in sync, with zero-knowledge encryption, and an optional barter-based storage sharing network.
+Encrypted, distributed storage for the masses: your devices, kept in sync, with zero-knowledge encryption, an optional barter-based storage sharing network, and easy file/folder sharing.
 
 ## Status
 
@@ -17,6 +17,7 @@ Encrypted, distributed storage for the masses: your devices, kept in sync, with 
 - [Integrity challenges](docs/06-integrity-challenges.md)
 - [MVP scope](docs/07-mvp-scope.md)
 - [Non-goals](docs/08-non-goals.md)
+- [Sharing files and folders](docs/09-sharing.md)
 
 ## Architecture Decision Records
 
@@ -25,6 +26,9 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0002: docs before code
 - ADR-0003: MVP is sync-only, sharing stubbed
 - ADR-0004: barter model, no payments
+- ADR-0005: home node (French internet boxes and friends) is a first-class device class
+- ADR-0006: envelope encryption with per-container keys; key wrapping is the only sharing primitive
+- ADR-0007: snapshot bundles at MVP, identity shares as fast-follow
 
 ## Feasibility spikes
 
