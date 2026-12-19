@@ -1,0 +1,55 @@
+# 10 - Service providers (managed storage on behalf of subscribers)
+
+Status: draft. Depends on ADR-0011.
+
+## Motivation
+
+Some users want the benefits of decentralized storage without operating hardware themselves. Service providers (ISPs, hosters, storage companies) can operate storage capacity on behalf of their subscribers, while subscribers keep using the official app.
+
+## Integration models
+
+| Model | What the provider runs | App experience |
+|---|---|---|
+| A. Peer fleet (recommended) | Standard home-node software at scale | App connects as to any peer; same protocol, same challenges |
+| B. Provider API | Storage endpoints behind a provider API speaking the peer protocol | App provisions scoped identity, configures endpoints |
+| C. Discovery/relay only | Directory or relay, no storage | App uses provider for finding peers; storage still peer-to-peer |
+
+Model A is preferred: maximum interoperability, minimal custom protocol surface, and the provider's software is auditable like any other peer.
+
+## Enrollment flow (official app)
+
+1. User picks a provider from a list inside the official app and links their provider account (existing ISP/hoster login or a provider-issued code).
+2. The app generates a **scoped storage identity** on the device (hybrid keypairs, ADR-0008). The private keys never leave the device.
+3. The provider whitelists the identity's public key for capacity. From then on, the app stores/retrieves ciphertext through that identity exactly like any peer.
+4. No provider-specific app, SDK, or agent is required from the subscriber.
+
+## What the provider can and cannot do
+
+| Capability | Provider has it? |
+|---|---|
+| Read subscriber data or keys | No (zero-knowledge, encrypted client-side) |
+| Refuse/delete capacity, go offline | Yes (churn event; repair loop handles it) |
+| Observe volume, timing, and subscriber connection graph | Yes (metadata, docs/01) |
+| Fake capacity / fail integrity challenges | Detectable (docs/06), reputation and eviction apply |
+| Lock subscribers in | No (client-side placement, portability, ADR-0011) |
+
+## Placement and durability policy
+
+- A vault's placement always includes the user's own devices plus at least one independent source. A single provider never becomes the sole copy of anything.
+- Multi-provider support: a user may enroll several providers; placement spreads across them. Switching providers is a placement change with re-replication, not a provider-performed migration.
+- Provider SLAs (uptime, support) are a commercial layer above the protocol; the protocol-level guarantees remain challenges, scoring, eviction, and repair (docs/06).
+
+## Metadata note (accepted trade-off)
+
+The provider's infrastructure sees which subscriber stores what volume and when, and which other subscribers fetch those shards. This is inherent to outsourcing infrastructure. Mitigations for later phases: padding/cover traffic, grouping shares to reduce graph leakage, separating discovery from storage. Recorded in docs/01.
+
+## Relationship to the barter network (docs/05)
+
+- Providers contribute professional, always-on capacity; barter users contribute personal capacity. Both are peers with the same protocol guarantees.
+- Barter accounting remains per-pair and optional; providers may alternatively charge subscribers directly (out of protocol scope, ADR-0011).
+- A provider's high uptime makes it the highest-quality capacity source; reputation and challenge scoring treat it accordingly.
+
+## Phasing
+
+- Not in MVP. The peer/placement interfaces built for MVP must simply not assume "peer = personal device".
+- Later phase: provider onboarding UI in the official app, provider directory (discovery metadata caveats apply), provider interoperability test suite.

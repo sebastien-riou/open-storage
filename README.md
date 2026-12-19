@@ -1,6 +1,6 @@
 # open-storage
 
-Encrypted, distributed storage for the masses: your devices, kept in sync, with zero-knowledge encryption, an optional barter-based storage sharing network, and easy file/folder sharing.
+Encrypted, distributed storage for the masses: your devices, kept in sync, with zero-knowledge encryption, an optional barter-based storage sharing network, managed storage services from independent providers, and easy file/folder sharing.
 
 ## Status
 
@@ -18,6 +18,7 @@ Encrypted, distributed storage for the masses: your devices, kept in sync, with 
 - [MVP scope](docs/07-mvp-scope.md)
 - [Non-goals](docs/08-non-goals.md)
 - [Sharing files and folders](docs/09-sharing.md)
+- [Service providers](docs/10-service-providers.md)
 
 ## Architecture Decision Records
 
@@ -31,6 +32,7 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0007: snapshot bundles at MVP, identity shares as fast-follow
 - ADR-0008: post-quantum cryptography from day one, hybrid schemes per EU guidance
 - ADR-0009: crypto-agility as a format and process requirement
+- ADR-0011: service providers may operate storage for subscribers; official app remains the client
 
 ## Feasibility spikes
 
