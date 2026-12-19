@@ -7,7 +7,8 @@ Throwaway experiments to answer design questions. Spike code is never promoted t
 | # | Question | Affects |
 |---|---|---|
 | S1 | Can we get reliable background sync on iOS/Android within OS limits? | docs/04 |
-| S2 | Which crypto library (libsodium vs platform keystore interplay) covers all five platforms? | docs/03 |
+| S2 | Which crypto library (libsodium vs platform keystore interplay) covers all five platforms AND low-footprint Linux/ARM for the home node? | docs/03, ADR-0005 |
 | S3 | Chunk store throughput: content-defined vs fixed-size chunking on real file sets | docs/02 |
 | S4 | NAT traversal success rate hole-punching vs relay dependency | docs/02, 05 |
 | S5 | PDP scheme overhead: MAC-based spot checks vs Merkle-only, cost per GB verified | docs/06 |
+| S6 | Home node footprint: can the agent run well inside Freebox VM/Docker constraints (RAM-limited) and on a Raspberry Pi? Measure idle RAM, CPU, disk I/O. | ADR-0005, docs/02 |

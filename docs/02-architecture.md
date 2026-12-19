@@ -8,9 +8,31 @@ Status: draft
 |---|---|---|
 | Phone (iOS/Android) | Full sync client; thin storage provider at most | OS kills background network tasks; unreliable as a storage node |
 | Desktop/laptop (Linux/Windows/macOS) | Full sync client; primary storage provider | Can be assumed online-ish for hours per day |
+| Home node (internet box, NAS, Raspberry Pi, mini-PC) | Always-on provider and LAN hub | First-class device class in the MVP; see ADR-0005 |
 | NAS/server (future) | Always-on provider, strongest durability contribution | Later phase |
 
-Consequence: a user's own data must be redundant across at least one device class that is online daily. Phones are clients first.
+Consequence: a user's own data must be redundant across at least one device class that is online daily. Phones are clients first. A home node is the ideal durability anchor: always on, on mains power, on the home LAN.
+
+## The home node (internet boxes and friends)
+
+Most users in France have an always-on box at home. Capabilities vary widely by model:
+
+- **Freebox (Delta, Pop, Ultra)**: Freebox OS exposes a documented REST API and supports apps, VMs and Docker. Native or container-based integration is realistic.
+- **Orange Livebox, SFR Box, Bouygues Bbox**: closed platforms, no app ecosystem. Integration is NOT possible on the box itself.
+- **NAS, Raspberry Pi, mini-PC, old PC**: ideal generic hosts for the same software.
+
+Design consequence: we do not build per-operator box apps. We ship one **headless Linux agent** (the home node) with a small footprint (modest RAM/CPU, ARM-friendly), installable as:
+
+1. A Docker image (works on Freebox via its Docker/VM support, on any NAS, any always-on Linux device).
+2. A plain package/binary for Linux.
+
+Freebox OS native packaging is a fast-follow after MVP, not a separate codebase.
+
+Roles the home node plays:
+
+- **Durability anchor**: the always-on replica of the vault; data placed there meets the "one online device" requirement even if all laptops are closed for a week.
+- **LAN hub**: when phones and laptops are home, they sync against the box at LAN speed, avoiding mobile data and cloud round-trips.
+- **Future storage-sharing provider**: an always-on node is the highest-quality contributor to the barter network (v2).
 
 ## Layered view
 
@@ -30,6 +52,8 @@ Consequence: a user's own data must be redundant across at least one device clas
 +--------------------------------------------------+
 ```
 
+The home node runs the same chunked store, placement, and transport layers, minus the GUI. It is just a peer with better availability, not a special server: it holds no keys that other devices do not hold, and it must not become a single point of failure for confidentiality.
+
 ## Core concepts
 
 - **Chunked store**: files are split into fixed-size (or content-defined) chunks, e.g. 1-64 MB, encrypted individually, addressed by the hash of their ciphertext. Enables parallel transfer, incremental sync, and per-chunk integrity challenges.
@@ -42,8 +66,10 @@ Consequence: a user's own data must be redundant across at least one device clas
 - NAT traversal (hole punching) with relay fallback.
 - Relays see metadata only: who talks to whom, when, how much. Decide acceptable leakage.
 - Push notification service needed for mobile wake-ups; design must survive it being unavailable.
+- Remote access to the home node from outside the LAN reuses the same P2P transport (no port forwarding required for the basic path).
 
 ## Open questions
 
 - Content-defined chunking (dedup-friendly) vs fixed-size (simpler)? Note: cross-user dedup conflicts with privacy (confirming-attack); default should be NO cross-user dedup.
 - Sync engine: full CRDT, or last-writer-wins with version history per file?
+- Minimum hardware floor for the home node agent (RAM budget, disk type, ARM builds).
