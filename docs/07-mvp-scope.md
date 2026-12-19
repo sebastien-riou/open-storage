@@ -9,7 +9,7 @@ Status: draft
 - Client-side encryption of everything, chunk-based store, manifests, version history.
 - Envelope encryption with per-container keys from day one (ADR-0006): the store format carries wrapped keys even though live sharing is not wired up yet.
 - Conflict handling: last-writer-wins with kept conflict copies.
-- Device management: add/remove devices, recovery phrase setup and test.
+- Device management: per-device keys, QR enrollment, wrapped root distribution, recovery phrase setup and restore test (ADR-0010).
 - Metered-network policies, basic bandwidth limits.
 - **Home node support** (ADR-0005): headless Linux agent installable as a Docker image and as a plain package; acts as always-on durability anchor and LAN sync hub. Covers French internet boxes via their Docker/VM support (Freebox Delta/Pop/Ultra), NAS, Raspberry Pi, and any always-on Linux device. Freebox OS native packaging is a fast-follow.
 - **Snapshot sharing** (ADR-0007): encrypted bundle export/import, passphrase-wrapped (or recipient public key when known). Semantics: a copy, no revocation, stated plainly in the UI.
@@ -28,10 +28,10 @@ Explicitly NOT in MVP: live app-to-app sharing, read-write shared folders, publi
 
 ## Milestones (rough order)
 
-1. Docs pass: all docs/00-09 reviewed, ADR-0008..0009 (key recovery, chunking) decided.
+1. Docs pass: all docs/00-10 reviewed; remaining ADRs on chunking and conflict details decided.
 2. Spikes: mobile background sync feasibility; crypto lib selection; chunk store benchmark; headless agent footprint on box-class hardware.
 3. Prototype: two desktops syncing an encrypted folder end-to-end.
-4. Alpha: four platforms syncing, recovery flow tested, bundle export/import working.
+4. Alpha: four platforms syncing, recovery and QR enrollment flows tested, bundle export/import working.
 5. Beta: durability drill (destroy a device mid-flight), metered networks, version history UI, home node on a real Freebox.
 
 ## Definition of done for MVP
@@ -39,4 +39,5 @@ Explicitly NOT in MVP: live app-to-app sharing, read-write shared folders, publi
 - Success criteria in 00-vision.md met on all five platforms.
 - Home node usable on at least one real French box (Freebox) plus a generic Linux device.
 - Snapshot bundle exchange verified across all five platforms (export on one OS, import on another).
+- Recovery phrase restore and QR device enrollment verified across all five platforms.
 - Independent security review of the crypto design (even informal).
