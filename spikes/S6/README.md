@@ -1,12 +1,16 @@
 # Spike S6: home-node footprint
 
-Status: in progress. A local throwaway harness baseline was completed on 2026-12-20. The actual home-node agent and target hardware have not been validated. ADR-0005 is unchanged.
+Status: in progress. A local throwaway harness baseline was completed on 2026-12-20. The actual home-node agent and target hardware have not been validated. ADR-0005 remains unchanged; ADR-0020 sets the planning minimum.
 
 ## Question
 
-Can the headless home-node agent run comfortably inside Freebox VM/Docker constraints and on Raspberry Pi class hardware? Measure idle RAM, CPU, and disk I/O, then establish a hardware floor.
+Can the headless home-node agent run comfortably inside Freebox VM/Docker constraints and on Raspberry Pi class hardware? Measure idle RAM, CPU, and disk I/O, then validate the ADR-0020 hardware floor and agent resource envelope.
 
-ADR-0005 requires one portable Docker image and Linux package/binary, ARM-friendly operation, and testing on at least one real Freebox before beta. The word "comfortably" still needs an agreed numerical resource budget; this spike does not invent a pass threshold.
+ADR-0005 requires one portable Docker image and Linux package/binary, ARM-friendly operation, and testing on at least one real Freebox before beta.
+
+## Minimum requirements
+
+ADR-0020 sets the minimum reference at Raspberry Pi 3 Model B class: 1 GB RAM, a quad-core 1.2 GHz 64-bit CPU, microSD or USB storage sized for the required complete copy, and 100 Base Ethernet or an equivalent LAN. The software baseline is 64-bit ARMv8/AArch64 Linux with a native package/binary. The provisional S6 planning budget is 512 MiB of RAM for the agent and runtime within the device's 1 GB total, with no swap-dependent correctness. These are planning requirements, not measured support claims. See [ADR-0020](../../adr/0020-raspberry-pi-3-minimum-home-node.md).
 
 ## Local baseline
 
@@ -53,14 +57,14 @@ This is not an agent measurement:
 
 ## Target test matrix and next steps
 
-See [test_matrix.csv](test_matrix.csv). Freebox Delta/Pop/Ultra and Raspberry Pi ARM64 rows are explicitly **not run**.
+See [test_matrix.csv](test_matrix.csv). Freebox Delta/Pop/Ultra and Raspberry Pi 3 Model B/B+ rows are explicitly **not run**.
 
 Next steps:
 
-1. Agree on idle RSS, peak RSS, CPU, startup, and disk-I/O budgets for box-class hardware.
+1. Confirm the ADR-0020 provisional 512 MiB budget and define idle/peak CPU, startup, and disk-I/O acceptance criteria.
 2. Measure a representative headless-agent prototype using the same Docker image and Linux package intended for distribution.
-3. Run the target matrix on at least one real Freebox and one ARM Linux device, recording raw metrics and stability under the selected memory limit.
-4. Update ADR-0005 and docs/02 only after those measurements support a hardware floor.
+3. Run the target matrix on at least one real Freebox and Raspberry Pi 3 Model B/B+, recording raw metrics and stability under the selected memory limit.
+4. If measurements require a different floor or envelope, supersede ADR-0020 with a new ADR and keep docs/02 aligned; do not rewrite accepted ADR text.
 
 ## Reproduce
 

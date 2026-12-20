@@ -4,4 +4,5 @@ LOCAL-IO,x86_64 KVM sandbox with fuse.rclone,64 MiB chunk I/O harness,completed 
 FREEBOX-DELTA,Freebox Delta,Docker or VM,not run,"actual agent idle and peak RSS, CPU, startup, disk I/O, stability under memory limit","target-device raw results required"
 FREEBOX-POP,Freebox Pop,Docker or VM,not run,"actual agent idle and peak RSS, CPU, startup, disk I/O, stability under memory limit","target-device raw results required"
 FREEBOX-ULTRA,Freebox Ultra,Docker or VM,not run,"actual agent idle and peak RSS, CPU, startup, disk I/O, stability under memory limit","target-device raw results required"
-RASPBERRY-PI-ARM64,Raspberry Pi ARM64,native package or container,not run,"actual agent idle and peak RSS, CPU, disk I/O, thermal behavior, stability under memory limit","target-device raw results required"
+RASPBERRY-PI-3-B,Raspberry Pi 3 Model B (1 GB RAM; 1.2 GHz quad-core 64-bit),native package or container,not run,"actual agent idle and peak RSS, CPU, startup, disk I/O, thermal behavior, stability under the ADR-0020 memory budget","target-device raw results required"
+RASPBERRY-PI-3-B-PLUS,Raspberry Pi 3 Model B+ (1 GB RAM; 1.4 GHz quad-core ARMv8),native package or container,not run,"actual agent idle and peak RSS, CPU, startup, disk I/O, thermal behavior, stability under the ADR-0020 memory budget","target-device raw results required"

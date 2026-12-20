@@ -28,6 +28,12 @@ Design consequence: we do not build per-operator box apps. We ship one **headles
 
 Freebox OS native packaging is a fast-follow after MVP, not a separate codebase.
 
+### Minimum hardware profile
+
+ADR-0020 sets the minimum reference at **Raspberry Pi 3 Model B class**: 1 GB RAM, a quad-core 1.2 GHz 64-bit CPU, microSD or USB storage sized for the required complete copy, and 100 Base Ethernet or an equivalent LAN. The software baseline is 64-bit ARMv8/AArch64 Linux with a native package/binary; Docker support requires separate validation.
+
+The S6 planning budget is 512 MiB of RAM for the agent and its runtime within the device's 1 GB total, with no swap-dependent correctness. This is a provisional design budget, not a measured agent result. Model B+ devices are in the same reference class but do not change the minimum. Actual agent, container, storage, and network behavior remain subject to S6 validation.
+
 Roles the home node plays:
 
 - **Durability anchor**: the always-on replica of the vault; data placed there meets the "one online device" requirement even if all laptops are closed for a week.
@@ -35,7 +41,7 @@ Roles the home node plays:
 - **Future storage-sharing provider**: an always-on node is the highest-quality contributor to the barter network (v2).
 - **Preferred primary full copy** when selective sync is enabled (ADR-0012).
 
-The home node runs the same chunked store, placement, and transport layers, minus the GUI. It is just a peer with better availability, not a special server: it holds no keys that other devices do not hold, and it must not become a single point of failure for confidentiality.
+The home node runs the same chunked store, placement, and transport layers, minus the GUI. It is just a peer with better availability, not a special server: it holds no keys that other devices do not have, and it must not become a single point of failure for confidentiality.
 
 ## Selective sync and chunk presence
 
@@ -85,7 +91,7 @@ The chunk store supports both local chunks and remote chunk references. A manife
 ## Open questions
 
 - Chunk size validation and possible content-defined chunking fallback (ADR-0015, spike S3).
-- Minimum hardware floor for the home node agent (RAM budget, disk type, ARM builds).
+- Home-node agent resource envelope and target-device validation on the ADR-0020 Raspberry Pi 3 baseline (spike S6).
 - Automatic eviction policy for online-only cached chunks.
 - Challenge shard grouping and unit (docs/06).
 - Version and conflict-copy retention policy (ADR-0017, spike S8).
