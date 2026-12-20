@@ -37,6 +37,7 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0012: selective sync with on-demand files and a complete-copy invariant
 - ADR-0013: discovery-only directory servers with signed pseudonymous identity records and a stable user identity key
 - ADR-0014: default and negotiable replication and integrity-checking policy
+- ADR-0015: fixed-size chunks and versioned chunk store format
 
 ## Feasibility spikes
 

@@ -7,6 +7,7 @@ Status: draft
 - A folder or vault is represented by a manifest tree. Each device publishes manifest updates signed by its device key; other devices pull and verify.
 - Sync is bidirectional, asynchronous, and assumes devices are rarely online at the same time. No device is special; any connected subset converges.
 - Selective sync (ADR-0012) allows some devices to keep only online-only placeholders instead of all content.
+- Chunk format and identifiers are defined in ADR-0015. Per-device presence is local cache metadata, not part of the signed vault manifest.
 
 ## Device states and the complete-copy invariant
 
@@ -22,17 +23,17 @@ At least one complete copy must exist in the user's own storage, on a device or 
 ## Change detection
 
 - Watch filesystem events where available (inotify, FSEvents, ReadDirectoryChangesW) plus periodic full scans as fallback, including on mobile.
-- Chunk-level diffs: only changed chunks are transferred.
+- Chunk-level diffs use fixed-size chunks from ADR-0015: only changed chunks are transferred. Insertions into large files may require re-chunking subsequent chunks.
 - Manifests, renames, deletions, and placeholder state synchronize even when content is online-only.
 
 ## Selective sync behavior
 
-- **Online-only files**: opening a file fetches missing chunks from any reachable peer using the normal verified chunk protocol. Downloads can be cancelled and resumed. Offline devices show a placeholder and cannot edit the file.
+- **Online-only files**: opening a file fetches missing chunk blobs from any reachable peer using the normal verified chunk protocol. Downloads can be cancelled and resumed. Offline devices show a placeholder and cannot edit the file.
 - **Available offline files**: chunks remain local and synchronize automatically when the device is online.
 - **Creating or editing**: requires local chunks. An online-only file must be downloaded first; if it cannot be downloaded, editing is blocked.
 - **Eviction**: only online-only cached chunks may be evicted for disk pressure or a manual free-up-space action. Available offline content is never automatically evicted, and the last complete copy is protected.
 
-## Conflict resolution (open decision)
+## Conflict resolution (ADR-0016 pending)
 
 Options:
 
@@ -60,3 +61,4 @@ Lean towards option 1 for v1 with robust version history; revisit per-file-type 
 - Default selective-sync UI: per folder, per file, or both.
 - Automatic eviction thresholds and whether users can disable them.
 - Whether the home node should be the preferred primary full-copy device when present.
+- Conflict resolution decision in ADR-0016.
