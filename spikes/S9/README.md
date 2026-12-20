@@ -14,7 +14,7 @@ Status: completed feasibility study. This is a planning model, not a durability 
 - Placement modes: distinct_domains (one replica per domain), paired_domains (at most two replicas per domain), and colocated (all replicas in one domain).
 - Domain annual failure probability is set equal to the S5 peer annual failure probability for each paired scenario: 1%, 5%, and 10%. This is a planning assumption, not telemetry.
 - Repair mean times are 1, 7, and 30 days, exponentially distributed. Total replicas range from 2 to 6. Vault sizes and the provisional 4 MiB chunk size match S5.
-- Vault loss uses the S5 chunk-independence formula. It remains optimistic when chunks share failure domains.
+- Vault loss uses the S5 chunk-independence formula. It is not a guaranteed bound when chunks share failure domains; [spike S10](../S10/README.md) isolates cross-chunk correlation without repair.
 
 ## Validation
 
@@ -46,13 +46,13 @@ At 30-day repair, distinct domains reproduce the S5 result that the 10 TB at 10%
 - Strict distinct-domain placement preserves the S5 independent-peer durability model when domain and peer annual failure rates are equal. This supports ADR-0022 as the placement policy required to maintain that assumption.
 - Paired-domain placement can invalidate the total-5 default at 7-day repair for the 1 TB and 10 TB reference scenarios. Within the modeled total range of 2 through 6, those paired scenarios had no feasible option under the target.
 - Fully colocated replicas are not acceptable for durability: the first domain failure loses the chunk, and the S5 vault-loss formula approaches 1 for the reference vault sizes.
-- ADR-0018 is unchanged. Strict placement under ADR-0022, or explicit user acceptance of a weaker policy under ADR-0014, remains required. Actual domain-failure telemetry and cross-chunk correlation modeling remain open.
+- ADR-0018 is unchanged. Strict placement under ADR-0022, or explicit user acceptance of a weaker policy under ADR-0014, remains required. Actual domain-failure telemetry remains open. [Spike S10](../S10/README.md) examines cross-chunk correlation without repair; repair and placement dynamics remain open.
 
 ## Limitations
 
 - Domain failure rates are planning assumptions, not measurements.
 - Repair always creates a new healthy singleton domain; real repair capacity and domain availability may differ.
-- Vault loss assumes chunk independence and can underestimate correlated loss across chunks.
+- Vault loss assumes chunk independence and is not a guaranteed bound under cross-chunk correlation; see [spike S10](../S10/README.md).
 - Exponential repair times; fixed repair delays may differ.
 - Paired domains are a stress case, not a predicted placement distribution.
 

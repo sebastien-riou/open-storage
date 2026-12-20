@@ -1,0 +1,79 @@
+{
+  "model": "Exact shared-domain vault-loss model. D global domains fail independently; each chunk independently chooses r distinct domains. Conditional on f failed domains, chunk loss uses the hypergeometric probability C(f,r)/C(D,r), and vault loss uses N independent chunk assignments.",
+  "assumptions": {
+    "chunk_size_mib": 4.0,
+    "vault_sizes_gb_decimal": [
+      100,
+      1000,
+      10000
+    ],
+    "domain_failure_annual": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "total_replicas": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "domain_multipliers": [
+      1,
+      2,
+      10,
+      100
+    ],
+    "target_annual_vault_loss": 0.001,
+    "scope": "No-repair cross-chunk correlation model. Repair remains in S9; this spike isolates cross-chunk correlation."
+  },
+  "limitations": [
+    "No repair is modeled; this is a cross-chunk correlation stress test, not a complete durability model.",
+    "Chunk domain assignments are random and independent across chunks.",
+    "Domain failure rates are planning assumptions, not measurements.",
+    "Repair capacity constraints and placement dynamics can change the direction and size of the correlation effect."
+  ],
+  "validation": {
+    "all_chunks_share_all_domains_max_absolute_difference": 1.734723475976807e-18,
+    "independent_chunk_formula_max_absolute_difference": 5.100087019371813e-16,
+    "monte_carlo": [
+      {
+        "domain_failure_annual": 0.3,
+        "total_replicas": 2,
+        "domain_count": 5,
+        "chunk_count": 10,
+        "analytical_probability": 0.3604028452839001,
+        "monte_carlo_probability": 0.3632,
+        "monte_carlo_standard_error": 0.0034006305297694427,
+        "monte_carlo_losses": 7264,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 0.0027971547160999255
+      },
+      {
+        "domain_failure_annual": 0.3,
+        "total_replicas": 3,
+        "domain_count": 6,
+        "chunk_count": 8,
+        "analytical_probability": 0.12278308498353986,
+        "monte_carlo_probability": 0.1215,
+        "monte_carlo_standard_error": 0.002310170448257011,
+        "monte_carlo_losses": 2430,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 0.0012830849835398644
+      },
+      {
+        "domain_failure_annual": 0.5,
+        "total_replicas": 2,
+        "domain_count": 2,
+        "chunk_count": 5,
+        "analytical_probability": 0.25,
+        "monte_carlo_probability": 0.24795,
+        "monte_carlo_standard_error": 0.0030534472117591947,
+        "monte_carlo_losses": 4959,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 0.0020499999999999963
+      }
+    ]
+  }
+}

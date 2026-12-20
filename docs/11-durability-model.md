@@ -24,7 +24,7 @@ These are inputs to the model, not design decisions.
 
 ## Failure-domain placement
 
-ADR-0022 requests distinct failure domains for all replicas of a chunk, including the user's complete copy. The durability model must consume the placement manifest's domain sets and model correlated failures within each domain. Signed self-declared metadata prevents accidental collisions but does not prove independence; strict durability claims need independent attestation or conservative correlation assumptions.
+ADR-0022 requests distinct failure domains for all replicas of a chunk, including the user's complete copy. The durability model must consume the placement manifest's domain sets and model correlated failures within each domain. Signed self-declared metadata is best-effort and does not prove independence; strict external placement requires independent attestation under ADR-0023, and unknown or conflicting metadata fails closed for strict placement.
 
 ## Reference scenarios for spikes
 
@@ -34,7 +34,7 @@ ADR-0022 requests distinct failure domains for all replicas of a chunk, includin
 | Medium | 1 TB | 5% |
 | Large | 10 TB | 10% |
 
-These are planning assumptions, not measurements or guarantees. Vault size and peer failure rate should also be varied independently; the table is only a starting point for spikes S5 and S8.
+These are planning assumptions, not measurements or guarantees. Vault size and peer failure rate should also be varied independently; the table is only a starting point for durability spikes.
 
 ## Method
 
@@ -49,13 +49,18 @@ See [spike S5](../spikes/S5/README.md). The planning model validates against ana
 
 ## Spike S9 result: correlated domains
 
-See [spike S9](../spikes/S9/README.md). Under the planning assumption that domain annual failure probability equals the S5 peer failure probability, distinct-domain placement reproduces the S5 independent-peer results. Paired-domain placement can invalidate the total-5 default at 7-day repair for the 1 TB and 10 TB reference scenarios, and fully colocated replicas lose the chunk on the first domain failure. Vault loss still assumes chunk independence, so these estimates can be optimistic. ADR-0018 is unchanged; strict placement under ADR-0022 or explicit user acceptance of a weaker policy remains required.
+See [spike S9](../spikes/S9/README.md). Under the planning assumption that domain annual failure probability equals the S5 peer failure probability, distinct-domain placement reproduces the S5 independent-peer results. Paired-domain placement can invalidate the total-5 default at 7-day repair for the 1 TB and 10 TB reference scenarios, and fully colocated replicas lose the chunk on the first domain failure. Vault loss still assumes chunk independence, so these estimates are not a guaranteed bound; [spike S10](../spikes/S10/README.md) isolates cross-chunk correlation without repair. ADR-0018 is unchanged; strict placement under ADR-0022 or explicit user acceptance of a weaker policy remains required.
+
+## Spike S10 result: cross-chunk correlation
+
+See [spike S10](../spikes/S10/README.md). In a no-repair model where each chunk randomly selects distinct domains, shared-domain correlation concentrates chunk losses and can make the independent-chunk formula overestimate annual vault-loss probability. The effect decreases as the number of domains grows. This does not make the independent formula a guaranteed bound: repair, non-random placement, and correlated domain failures still need modeling. ADR-0018 and ADR-0022 are unchanged.
 
 ## Open questions
 
 - Final numerical durability target for each reference scenario; the 0.1% target used by S5 is still provisional.
 - Actual peer churn telemetry, if available. If unavailable, use conservative planning scenarios.
-- Peer correlation and provider concentration, including whether self-declared failure-domain metadata needs independent attestation (ADR-0022).
+- Peer correlation and provider concentration, including registry operation, attestation staleness, and residual collusion risk under ADR-0023.
+- Vault-level repair and placement dynamics for cross-chunk correlated durability (S10).
 - Heartbeat, checking, and repair-time assumptions.
 - How vault size and chunk count affect manifest and challenge overhead.
 
