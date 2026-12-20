@@ -20,6 +20,7 @@ Encrypted, distributed storage for the masses: your devices, kept in sync, with 
 - [Sharing files and folders](docs/09-sharing.md)
 - [Service providers](docs/10-service-providers.md)
 - [Durability model](docs/11-durability-model.md)
+- [Failure-domain placement](docs/12-failure-domain-placement.md)
 
 ## Architecture Decision Records
 
