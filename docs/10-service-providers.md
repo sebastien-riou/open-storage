@@ -1,6 +1,6 @@
 # 10 - Service providers (managed storage on behalf of subscribers)
 
-Status: draft. Depends on ADR-0011.
+Status: draft. Depends on ADR-0011 and ADR-0013.
 
 ## Motivation
 
@@ -32,6 +32,7 @@ Model A is preferred: maximum interoperability, minimal custom protocol surface,
 | Observe volume, timing, and subscriber connection graph | Yes (metadata, docs/01) |
 | Fake capacity / fail integrity challenges | Detectable (docs/06), reputation and eviction apply |
 | Lock subscribers in | No (client-side placement, portability, ADR-0011) |
+| Operate a discovery directory | Yes, if listed under ADR-0013; discovery-only, signed records, metadata caveats apply |
 
 ## Placement and durability policy
 
@@ -41,7 +42,7 @@ Model A is preferred: maximum interoperability, minimal custom protocol surface,
 
 ## Metadata note (accepted trade-off)
 
-The provider's infrastructure sees which subscriber stores what volume and when, and which other subscribers fetch those shards. This is inherent to outsourcing infrastructure. Mitigations for later phases: padding/cover traffic, grouping shares to reduce graph leakage, separating discovery from storage. Recorded in docs/01.
+The provider's infrastructure sees which subscriber stores what volume and when, and which other subscribers fetch those shards. A provider-operated directory additionally sees discovery queries and potentially sharing relationships. This is inherent to outsourcing infrastructure. Mitigations for later phases: padding/cover traffic, grouping shares to reduce graph leakage, relayed or anonymous directory access. Recorded in docs/01.
 
 ## Relationship to the barter network (docs/05)
 
@@ -52,4 +53,4 @@ The provider's infrastructure sees which subscriber stores what volume and when,
 ## Phasing
 
 - Not in MVP. The peer/placement interfaces built for MVP must simply not assume "peer = personal device".
-- Later phase: provider onboarding UI in the official app, provider directory (discovery metadata caveats apply), provider interoperability test suite.
+- Later phase: provider onboarding UI in the official app, provider and identity directory listing (discovery metadata caveats apply, ADR-0013), provider interoperability test suite.

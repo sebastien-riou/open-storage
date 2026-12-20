@@ -12,6 +12,10 @@ A user opts in as a **provider**: they allocate spare disk to other users' encry
 - Keys. Ever.
 - Exact knowledge of what the data is (only volume, timing, and protocol metadata).
 
+## Discovery
+
+Discovery uses independent directory servers listed on the official website (ADR-0013). Directory records are pseudonymous and signed by the stable user identity key. Directories are discovery-only and never hold data or private keys. Provider-operated directories are allowed with the same metadata caveats.
+
 ## Economic design problems
 
 ### Bootstrap problem
@@ -35,5 +39,6 @@ Providers go offline permanently. The repair loop (see 06) re-places shards. Dur
 ## Open questions
 
 - Minimum device requirements to be a provider (disk, uptime, unmetered network?).
-- Discovery: how do users find providers? Central directory vs gossip vs both.
+- Reputation gossip and Sybil resistance for stranger sharing.
+- Directory query privacy and anonymous access (ADR-0013).
 - What metadata does discovery reveal, and to whom?
