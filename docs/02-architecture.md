@@ -68,7 +68,7 @@ The chunk store supports both local chunks and remote chunk references. A manife
 ## Core concepts
 
 - **Chunked store**: files are split into fixed-size 4 MiB plaintext chunks, provisional under ADR-0015. Each chunk has a random content key wrapped under its container key. Chunk blobs carry format and algorithm identifiers, nonce, ciphertext, and AEAD tag.
-- **Default chunk encryption**: AES-256-GCM with 256-bit keys (ADR-0016). XChaCha20-Poly1305 remains an alternative suite identifier.
+- **Chunk encryption**: AES-256-GCM with 256-bit keys (ADR-0016); XChaCha20-Poly1305 is dropped for v1.
 - **Chunk ID**: SHA-256 of the ciphertext. Container key rotation does not change chunk IDs.
 - **Manifest**: an encrypted file listing, mapping a folder view to chunk references and wrapped content keys. Manifests are themselves chunks and synchronize even for online-only files.
 - **Versioned sync**: file versions have parent IDs, hybrid logical timestamps, device IDs, and signatures. Conflicts are resolved by ADR-0017 with deterministic last-writer-wins and preserved conflict copies.

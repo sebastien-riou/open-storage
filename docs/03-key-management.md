@@ -47,7 +47,7 @@ Social recovery, Shamir splits, and cloud escrow are deferred. Encrypted cloud b
 ## Post-quantum posture (ADR-0008, ADR-0009)
 
 - Hybrid asymmetric crypto from day one, per ANSSI/BSI guidance: classical + PQC in every asymmetric operation.
-- Data at rest is symmetric (AES-256-GCM / XChaCha20-Poly1305, 256-bit keys): quantum-resistant as designed, no asymmetric crypto in the data path.
+- Data at rest uses AES-256-GCM with 256-bit keys: quantum-resistant as designed, no asymmetric crypto in the data path (ADR-0016).
 - All formats carry algorithm identifiers and are size-agnostic, so suites can rotate without format changes (ADR-0009).
 - Key sizes: ML-DSA-65 signatures ~3.3 KB, ML-KEM-768 public keys ~1.2 KB. Manifests and invitations are designed for multi-kilobyte cryptographic material.
 
@@ -64,6 +64,6 @@ Social recovery, Shamir splits, and cloud escrow are deferred. Encrypted cloud b
 2. Never put the recovery phrase or raw root key in a QR code.
 3. Keep the public user identity stable across root rotation (ADR-0013).
 4. All crypto decisions documented in ADRs with alternatives considered.
-5. Use established, standards-track primitives (FIPS 203/204/205, X25519, Ed25519, Argon2id, AES-256-GCM/XChaCha20); no custom cryptography, no home-made combiners beyond well-studied hybrid patterns (X25519MLKEM768-style).
+5. Use established, standards-track primitives (FIPS 203/204/205, X25519, Ed25519, Argon2id, AES-256-GCM); no custom cryptography, no home-made combiners beyond well-studied hybrid patterns (X25519MLKEM768-style).
 6. Every primitive sits behind the agility layer (ADR-0009).
 7. One identity, one keypair per device, all certified under the root, revocable individually.

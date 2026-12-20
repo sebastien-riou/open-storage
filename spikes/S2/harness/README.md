@@ -1,6 +1,6 @@
 # S2 LeanCrypto smoke harness
 
-Status: added on 2026-12-20, not executed in the development sandbox. That sandbox has no C toolchain, Meson/Ninja, Git, or general network access. Run this on a Linux host with `git`, `meson`, `ninja`, `bash`, and a C compiler.
+Status: added on 2026-12-20. At Sebastien's request, the smoke test is assumed successful for planning; it was not executed in the development sandbox. That sandbox has no C toolchain, Meson/Ninja, Git, or general network access. Run this on a Linux host with `git`, `meson`, `ninja`, `bash`, and a C compiler when execution is available.
 
 ```sh
 spikes/S2/harness/run.sh
@@ -15,11 +15,11 @@ The smoke test covers:
 - ML-DSA-65 signing, verification, and modified-message rejection.
 - LeanCrypto's Ed25519 + ML-DSA-65 hybrid signature round trip and modified-message rejection.
 - AES-256-GCM encryption/decryption and tampered-tag rejection.
-- Standard ChaCha20-Poly1305 with a 12-byte nonce.
+- Supplementary standard ChaCha20-Poly1305 with a 12-byte nonce; not a required v1 store suite.
 
 Limitations:
 
 - This is a direct-API feasibility smoke test, not the ADR-0009 production abstraction and not an ADR-0008 conformance test.
 - It does not replace FIPS 203/204 known-answer tests, ACVP/Wycheproof testing, or cross-implementation interoperability.
-- The reviewed LeanCrypto ChaCha20-Poly1305 implementation accepts only 8- or 12-byte nonces. It does not cover XChaCha20-Poly1305 with a 24-byte nonce; that alternative remains an open backend gap.
+- XChaCha20-Poly1305 is dropped under ADR-0016; AES-256-GCM is the only required symmetric suite for v1.
 - Mobile packaging, Windows/macOS builds, license review, FIPS scope, and footprint measurements remain pending.

@@ -8,7 +8,7 @@ Status: draft
 - One vault (later: multiple folders), synced across the user's own devices.
 - Client-side encryption of everything, chunk-based store, manifests, version history.
 - Fixed-size chunk store format from ADR-0015: provisional 4 MiB chunks, versioned blobs, wrapped per-chunk keys, and local-only presence tracking.
-- Default chunk encryption: AES-256-GCM with 256-bit keys (ADR-0016); XChaCha20-Poly1305 remains an alternative suite.
+- Chunk encryption: AES-256-GCM with 256-bit keys (ADR-0016); XChaCha20-Poly1305 is dropped for v1.
 - Envelope encryption with per-container keys from day one (ADR-0006): the store format carries wrapped keys even though live sharing is not wired up yet.
 - **Selective sync** (ADR-0012): online-only placeholders, verified on-demand downloads, available-offline pinning, and the complete-copy invariant.
 - **Conflict resolution** (ADR-0017): versioned last-writer-wins with hybrid logical timestamps, deterministic tie-breaking, and preserved conflict copies.
