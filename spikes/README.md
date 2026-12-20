@@ -6,8 +6,8 @@ Throwaway experiments to answer design questions. Spike code is never promoted t
 
 | # | Question | Affects |
 |---|---|---|
-| S1 | Can we get reliable background sync on iOS/Android within OS limits? | docs/04 |
-| S2 | In progress: LeanCrypto smoke harness assumed successful for planning; XChaCha20-Poly1305 dropped in favor of AES-256-GCM. Platform builds, license review, and benchmarks are pending. See [S2](S2/README.md). | docs/03, ADR-0008, ADR-0009, ADR-0015, ADR-0016, ADR-0005 |
+| S1 | In progress: mobile on-demand consumption and external-editor change capture without continuous background sync. See [S1](S1/README.md). Device and integration validation are pending. | docs/04, ADR-0012, ADR-0017 |
+| S2 | Parked at Sebastien's request: crypto library selection and LeanCrypto integration. The throwaway harness is assumed successful for planning only and was not executed; no production library is selected. See [S2](S2/README.md). | docs/03, ADR-0008, ADR-0009, ADR-0015, ADR-0016, ADR-0005 |
 | S3 | Fixed 4 MiB chunk benchmark vs content-defined alternative: throughput, manifest overhead, insertion behavior, and on-demand latency | ADR-0015, docs/02 |
 | S4 | NAT traversal success rate hole-punching vs relay dependency | docs/02, 05 |
 | S5 | Completed: durability model and integrity-check overhead. See [S5](S5/README.md). ADR-0018 sets the default remote replication factor to 4; challenge and shard parameters remain planning guidance. | docs/06, ADR-0014, ADR-0018, docs/11 |

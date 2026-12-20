@@ -47,8 +47,9 @@ At least one complete copy must exist in the user's own storage, on a device or 
 
 ## Mobile constraints
 
-- iOS: background execution is limited; use background refresh, push triggers, and opportunistic sync on app open, charging, or Wi-Fi.
-- Android: similar, with Doze mode; use WorkManager and offer a persistent-notification always-syncing mode for power users.
+- The official mobile app is storage-only and does not expose an editor. Mobile devices are consumers in the official UI, so continuous background sync is not required.
+- External editor apps must be able to open a file and modify it. Opening an online-only file requires materializing local chunks first. Saved external edits must be detected through the chosen integration or a foreground scan, versioned under ADR-0017, and synchronized eventually.
+- Fetch manifests on app open and download chunks on demand. Use foreground reconciliation and explicit user actions for change capture. Optional background tasks and push notifications can improve latency but are not correctness requirements. See [S1](../spikes/S1/README.md).
 - Sync must be correct even if a device only comes online once a week. Convergence matters more than speed.
 - On-demand downloads must respect app background limits and metered-network policies.
 
@@ -64,3 +65,4 @@ At least one complete copy must exist in the user's own storage, on a device or 
 - Automatic eviction thresholds and whether users can disable them.
 - Whether the home node should be the preferred primary full-copy device when present.
 - Version and conflict-copy retention policy.
+- External-editor file-access and change-detection mechanisms on iOS and Android.

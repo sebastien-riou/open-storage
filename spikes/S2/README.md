@@ -1,6 +1,6 @@
 # Spike S2: crypto library coverage and platform feasibility
 
-Status: in progress. LeanCrypto is the provisional integration target for the S2 harness (ADR-0019), behind the ADR-0009 crypto abstraction. Official-source review completed on 2026-12-20. At Sebastien's request, the throwaway harness is treated as successful for planning; it has not been executed in the development sandbox. Platform builds, mobile packaging, license review, and benchmarks are pending. No production library is selected yet.
+Status: parked at Sebastien's request on 2026-12-20. LeanCrypto remains only a provisional integration target for the S2 harness (ADR-0019), behind the ADR-0009 crypto abstraction. Official-source review completed on 2026-12-20. At Sebastien's request, the throwaway harness is treated as successful for planning; it has not been executed in the development sandbox. Platform builds, mobile packaging, license review, and benchmarks remain pending. No production library is selected.
 
 ## Question
 
