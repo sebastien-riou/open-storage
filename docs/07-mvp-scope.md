@@ -11,7 +11,7 @@ Status: draft
 - Chunk encryption: AES-256-GCM with 256-bit keys (ADR-0016); XChaCha20-Poly1305 is dropped for v1.
 - Envelope encryption with per-container keys from day one (ADR-0006): the store format carries wrapped keys even though live sharing is not wired up yet.
 - **Selective sync** (ADR-0012): online-only placeholders, verified on-demand downloads, available-offline pinning, and the complete-copy invariant.
-- **Conflict resolution** (ADR-0017): versioned last-writer-wins with hybrid logical timestamps, deterministic tie-breaking, and preserved conflict copies.
+- **Conflict resolution** (ADR-0021, superseding ADR-0017): ancestry-based versioned last-writer-wins with deterministic tie-breaking and preserved conflict copies.
 - Device management: per-device keys, QR enrollment, wrapped root distribution, recovery phrase setup and restore test (ADR-0010).
 - Metered-network policies, basic bandwidth limits.
 - **Home node support** (ADR-0005): headless Linux agent installable as a Docker image and as a plain package; acts as always-on durability anchor, LAN sync hub, and preferred primary full copy. Covers French internet boxes via their Docker/VM support (Freebox Delta/Pop/Ultra), NAS, Raspberry Pi, and any always-on Linux device. Freebox OS native packaging is a fast-follow.

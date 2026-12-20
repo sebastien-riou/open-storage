@@ -77,7 +77,7 @@ The chunk store supports both local chunks and remote chunk references. A manife
 - **Chunk encryption**: AES-256-GCM with 256-bit keys (ADR-0016); XChaCha20-Poly1305 is dropped for v1.
 - **Chunk ID**: SHA-256 of the ciphertext. Container key rotation does not change chunk IDs.
 - **Manifest**: an encrypted file listing, mapping a folder view to chunk references and wrapped content keys. Manifests are themselves chunks and synchronize even for online-only files.
-- **Versioned sync**: file versions have parent IDs, hybrid logical timestamps, device IDs, and signatures. Conflicts are resolved by ADR-0017 with deterministic last-writer-wins and preserved conflict copies.
+- **Versioned sync**: file versions have unique IDs, parent IDs, hybrid logical timestamps, device IDs, and signatures. Conflicts are resolved by ADR-0021 with ancestry-based deterministic last-writer-wins and preserved conflict copies.
 - **Placement**: where each chunk lives (own devices + N peer shards), maintained by a placement/repair component that reacts to availability.
 - **Repair loop**: monitors chunk availability (via challenges and heartbeat); re-uploads lost or under-replicated chunks to new peers.
 
@@ -94,4 +94,4 @@ The chunk store supports both local chunks and remote chunk references. A manife
 - Home-node agent resource envelope and target-device validation on the ADR-0020 Raspberry Pi 3 baseline (spike S6).
 - Automatic eviction policy for online-only cached chunks.
 - Challenge shard grouping and unit (docs/06).
-- Version and conflict-copy retention policy (ADR-0017, spike S8).
+- Version and conflict-copy retention policy (ADR-0021, spike S8).

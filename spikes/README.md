@@ -6,11 +6,11 @@ Throwaway experiments to answer design questions. Spike code is never promoted t
 
 | # | Question | Affects |
 |---|---|---|
-| S1 | In progress: system-visible mobile storage provider, on-demand reads and writes, and external-editor integration without continuous background sync. See [S1](S1/README.md). Provider and device validation are pending. | docs/04, ADR-0012, ADR-0017 |
+| S1 | In progress: system-visible mobile storage provider, on-demand reads and writes, and external-editor integration without continuous background sync. See [S1](S1/README.md). Provider and device validation are pending. | docs/04, ADR-0012, ADR-0021 |
 | S2 | Parked at Sebastien's request: crypto library selection and LeanCrypto integration. The throwaway harness is assumed successful for planning only and was not executed; no production library is selected. See [S2](S2/README.md). | docs/03, ADR-0008, ADR-0009, ADR-0015, ADR-0016, ADR-0005 |
 | S3 | Completed limited benchmark: fixed 4 MiB remains provisional; CDC insertion results are mixed and the throwaway Python throughput comparison is not decision-grade. See [S3](S3/README.md). No ADR change; S6 is the recommended next spike. | ADR-0015, docs/02 |
 | S4 | NAT traversal success rate hole-punching vs relay dependency | docs/02, 05 |
 | S5 | Completed: durability model and integrity-check overhead. See [S5](S5/README.md). ADR-0018 sets the default remote replication factor to 4; challenge and shard parameters remain planning guidance. | docs/06, ADR-0014, ADR-0018, docs/11 |
 | S6 | In progress: local idle and chunk I/O harness baseline completed; ADR-0020 sets the Raspberry Pi 3 Model B planning minimum, while actual agent, Freebox, and Raspberry Pi validation remain pending. See [S6](S6/README.md). | ADR-0005, ADR-0020, docs/02 |
 | S7 | Hybrid PQC performance and size impact: ML-KEM-768 handshake latency on phone/box hardware; ML-DSA-65 manifest bloat on a 10k-file folder; recovery-phrase derivation time for the hybrid key tree | ADR-0008, docs/03 |
-| S8 | Completed limited throwaway model: 13 scenario rows passed, 3 are intentional review cases, and 200 randomized trials passed. See [S8](S8/README.md). ADR-0017 is unchanged; four specification review items remain. | ADR-0017, docs/04 |
+| S8 | Completed limited throwaway model: 13 scenario rows passed, 3 are intentional review cases, and 200 randomized trials passed. See [S8](S8/README.md). Review decisions are recorded in ADR-0021, superseding ADR-0017. | ADR-0021, docs/04 |

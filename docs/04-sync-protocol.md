@@ -8,7 +8,7 @@ Status: draft
 - Sync is bidirectional, asynchronous, and assumes devices are rarely online at the same time. No device is special; any connected subset converges.
 - Selective sync (ADR-0012) allows some devices to keep only online-only placeholders instead of all content.
 - Chunk format and identifiers are defined in ADR-0015. Per-device presence is local cache metadata, not part of the signed vault manifest.
-- Conflict resolution is defined in ADR-0017: versioned last-writer-wins with conflict copies.
+- Conflict resolution is defined in ADR-0021, which supersedes ADR-0017: ancestry-based versioned last-writer-wins with deterministic tie-breakers and conflict copies.
 
 ## Device states and the complete-copy invariant
 
@@ -34,21 +34,21 @@ At least one complete copy must exist in the user's own storage, on a device or 
 - **Creating or editing**: requires local chunks. An online-only file must be downloaded first; if it cannot be downloaded, editing is blocked.
 - **Eviction**: only online-only cached chunks may be evicted for disk pressure or a manual free-up-space action. Available offline content is never automatically evicted, and the last complete copy is protected.
 
-## Conflict resolution (ADR-0017)
+## Conflict resolution (ADR-0021, superseding ADR-0017)
 
-- Each file version has a parent version ID, content manifest reference, hybrid logical clock timestamp, device ID, and device signature.
-- Sequential versions are applied in order. Concurrent versions with the same parent but different content are detected during merge.
-- The winner is selected by hybrid logical clock timestamp with device ID as deterministic tie-breaker. The losing version is preserved as a conflict copy in a reserved conflicts area and in version history.
-- Hybrid logical clocks avoid reliance on wall-clock accuracy. Device signatures provide attribution.
-- Delete versus edit: deletion applies to the main view, but the edited version is preserved as a conflict copy for restore.
+- Each file version has a unique version ID, parent version ID, content manifest reference, hybrid logical clock timestamp, device ID, and device signature.
+- Sequential versions are applied in order. Two versions are concurrent when neither is an ancestor of the other. Merge the current DAG heads, including heads with different immediate parents.
+- For concurrent edited heads, the winner is selected by hybrid logical clock `(physical, logical)`, then device ID, then version ID. Version ID is only the final safety tie-breaker. Losing edited heads are preserved as conflict copies and in version history.
+- Hybrid logical clocks provide deterministic causal ordering, not accurate wall-clock recency. NTP, PTP, or another time source is optional for improving timestamps and monitoring skew, but is not a correctness dependency. Residual skew can affect the concurrent winner without affecting deterministic convergence.
+- For concurrent delete and edit heads, deletion applies to the main view and edited heads are preserved as conflict copies. A sequential edit whose parent is a deletion resurrects the file: the later edit becomes the main head.
 - Rename and edit conflicts use the same ordering rule for names and content versions. Folder metadata uses the same rule; folder contents merge recursively.
-- Online-only placeholders reference the latest manifest. Editing an older cached version offline follows the normal concurrency rules, and the losing version is preserved as a conflict copy.
+- Online-only placeholders reference the winning manifest. Editing requires local chunks. Editing an older cached version offline follows the normal concurrency rules, and losing versions are preserved as conflict copies.
 - Conflict copies and version history are retained according to vault policy. Synchronization never automatically deletes a referenced conflict copy.
 
 ## Mobile constraints
 
 - The official mobile app is storage-only and does not expose an editor, but it must expose the vault as a system-visible storage location. Android uses a SAF `DocumentsProvider`; iOS uses a File Provider extension. Visibility in the system picker or Files app does not imply that every third-party explorer supports the provider.
-- A regular explorer or external editor can open and modify files through the provider with user authorization. Reading an online-only file requires materializing local chunks first. Provider writes become versions under ADR-0017, are persisted to an outbox, and synchronize eventually.
+- A regular explorer or external editor can open and modify files through the provider with user authorization. Reading an online-only file requires materializing local chunks first. Provider writes become versions under ADR-0021, are persisted to an outbox, and synchronize eventually.
 - The provider or extension may need to run on demand when another app requests content while the main app is backgrounded. Continuous background sync is not required. Fetch manifests on app open and download chunks on demand; optional background tasks and push notifications are not correctness requirements. See [S1](../spikes/S1/README.md).
 - Sync must be correct even if a device only comes online once a week. Convergence matters more than speed.
 - On-demand downloads must respect app background limits and metered-network policies.

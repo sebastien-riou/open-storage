@@ -40,8 +40,9 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0014: negotiable replication and integrity-checking policy
 - ADR-0015: fixed-size chunks and versioned chunk store format
 - ADR-0016: AES-256-GCM as the default chunk encryption suite
-- ADR-0017: versioned last-writer-wins with hybrid logical timestamps and preserved conflict copies
+- ADR-0017: versioned last-writer-wins with hybrid logical timestamps and preserved conflict copies (superseded by ADR-0021)
 - ADR-0018: default remote replication factor 4, plus the user's complete copy
+- ADR-0021: ancestry-based conflict resolution with deterministic tie-breakers
 
 ## Feasibility spikes
 

@@ -1,16 +1,16 @@
 # Spike S8: conflict-resolution validation
 
-Status: completed throwaway reference model on 2026-12-20. ADR-0017 remains accepted and unchanged. Four specification review items remain. This is not production sync code and does not validate network, mobile/device, real-clock, encryption, or cryptographic-signature behavior.
+Status: completed throwaway reference model on 2026-12-20. The four review items were subsequently resolved by ADR-0021, which supersedes ADR-0017. Raw results are preserved as historical spike evidence. This is not production sync code and does not validate network, mobile/device, real-clock, encryption, or cryptographic-signature behavior.
 
 ## Question
 
-Does the ADR-0017 version model handle deterministic conflict resolution, clock-skew scenarios, delete/edit cases, recursive folder conflicts, selective-sync caches, and conflict-copy retention without silently changing the accepted design?
+Does the version model handle deterministic conflict resolution, clock-skew scenarios, delete/edit cases, recursive folder conflicts, selective-sync caches, and conflict-copy retention without silently changing the accepted design?
 
 ## Method
 
 - **Version graph:** deterministic parent-linked DAGs with explicit scenario inputs. The simplified HLC is a lexicographic `(physical, logical)` tuple, followed by device ID. Version ID is used only as a final safety tie-breaker in the reference model; that extra rule is not an ADR-0017 requirement.
-- **Strict ADR mode:** `adr_same_parent` implements the literal same-immediate-parent concurrency rule and returns unresolved for multiple heads with different immediate parents.
-- **Reference extension:** `dag_ancestry` is separately labeled and used to expose the different-parent DAG specification gap. It is not represented as an ADR requirement.
+- **Strict ADR mode:** `adr_same_parent` implemented ADR-0017's literal same-immediate-parent concurrency rule and returned unresolved for multiple heads with different immediate parents. It is retained only as historical comparison.
+- **Reference extension:** `dag_ancestry` was separately labeled to expose the different-parent DAG specification gap. ADR-0021 subsequently made this ancestry-based rule normative.
 - **Scenarios:** sequential chains, same-parent HLC/device ties, physical-clock skew and reversed skew, concurrent delete versus edit, sequential delete/edit review, different-parent DAG review/reference, online-only caches with both winner directions, blocked edits without local chunks, recursive folder conflicts, retention/idempotence, and a post-conflict sequential child.
 - **Randomized checks:** 100 strict same-parent trials and 100 ancestry-reference trials, each with a baseline plus 12 shuffled arrival orders. Folder metadata and children receive 24 shuffled permutations. These are complete-DAG model checks, not incremental network synchronization tests.
 - **Cache model:** explicit local-version IDs track which content chunks are actually local. A remote winning manifest can update an online-only placeholder without granting local chunks; editing the cached version requires its chunks.
@@ -52,7 +52,7 @@ Detailed outcomes are in [hlc_cases.csv](results/hlc_cases.csv), [folder_results
 | S8-F3 | medium | Physical clock skew changes the concurrent winner even though arrival-order convergence is deterministic. | Document that HLC ordering is not accurate wall-clock recency and define clock-skew expectations or review the ordering rule. |
 | S8-F4 | medium | ADR-0017 does not specify a final tie-breaker when HLC and device ID are identical but content differs. | Require unique HLC/device events or specify a final deterministic tie-breaker and its version-format implications. |
 
-Full evidence and recommended actions are in [spec_findings.csv](results/spec_findings.csv). The accepted [ADR-0017](../../adr/0017-conflict-resolution.md) is unchanged by this spike.
+The findings and recommended actions are preserved in [spec_findings.csv](results/spec_findings.csv) as historical review evidence. [ADR-0021](../../adr/0021-conflict-resolution-dag.md) subsequently resolved all four items.
 
 ## Assumptions and limitations
 
@@ -64,11 +64,11 @@ Full evidence and recommended actions are in [spec_findings.csv](results/spec_fi
 - Conflict-copy retention is checked for repeated merges and one explicit prior-state case, not vault-policy retention duration or storage reclamation.
 - No cryptographic signatures, encryption, manifests, real device clocks, or network transport were validated.
 
-## Decision and next step
+## Review outcome and next step
 
-Keep ADR-0017 accepted and unchanged for now. Before implementation, review S8-F1 through S8-F4, especially the different-parent DAG and sequential delete/edit semantics. Any resulting design change should be reviewed as a superseding ADR rather than promoted from this spike.
+[ADR-0021](../../adr/0021-conflict-resolution-dag.md) supersedes ADR-0017 and records the reviewed decisions: ancestry-based concurrency, resurrection by a later sequential edit, optional time synchronization with documented residual skew, and version ID as the final safety tie-breaker. The `dag_ancestry` reference extension is now normative; `adr_same_parent` is retained only for historical comparison.
 
-A later protocol-level spike can test real HLC behavior, signed version attribution, incremental message delivery, and selective-sync downloads on actual devices. Those tests are outside this spike's scope.
+The raw CSV and JSON outputs are unchanged. Implementation and protocol-level tests should use ADR-0021. A later protocol-level spike can test real HLC behavior, signed version attribution, incremental message delivery, and selective-sync downloads on actual devices. Those tests are outside this spike's scope.
 
 ## Reproduce
 
