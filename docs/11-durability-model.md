@@ -39,6 +39,10 @@ These are planning assumptions, not measurements or guarantees. Vault size and p
 3. Output the probability of any permanent vault data loss for each scenario.
 4. Tune the ADR-0014 defaults and identify when user-requested higher replication or checking is needed.
 
+## Spike S5 result
+
+See [spike S5](../spikes/S5/README.md). The planning model validates against analytical and Monte Carlo checks. It suggests that remote replication factor 4, plus the user's complete copy, covers all 7-day-repair scenarios for a 0.1% annual vault-loss target. This is not an accepted default; ADR-0014 remains unchanged pending review.
+
 ## Open questions
 
 - Numerical durability target for each reference scenario.

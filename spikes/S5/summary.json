@@ -1,0 +1,63 @@
+{
+  "model": "Continuous-time Markov chain with independent peers and exponential repair; vault loss assumes chunk independence.",
+  "assumptions": {
+    "chunk_size_mib": 4.0,
+    "vault_sizes_gb_decimal": [
+      100,
+      1000,
+      10000
+    ],
+    "peer_failure_annual": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "repair_mean_days": [
+      1,
+      7,
+      30
+    ],
+    "replication_factors": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "target_annual_vault_loss": 0.001,
+    "challenge_request_bytes": 256,
+    "challenge_response_metadata_bytes": 1024,
+    "merkle_hash_bytes": 32
+  },
+  "limitations": [
+    "Independent peers and chunks; correlated failures are not modeled.",
+    "Exponential repair times; fixed repair delays may differ.",
+    "Vault loss assumes chunk independence, which can underestimate correlated loss.",
+    "Challenge metadata sizes are planning assumptions."
+  ],
+  "analytical_limit_max_absolute_difference": 1.15349049756297e-12,
+  "monte_carlo_validation": [
+    {
+      "peer_failure_annual": 0.5,
+      "replication_factor": 2,
+      "repair_mean_days": 30,
+      "ctmc_probability": 0.061039017616467316,
+      "monte_carlo_probability": 0.06205,
+      "monte_carlo_standard_error": 0.001705869243230559,
+      "monte_carlo_losses": 1241,
+      "monte_carlo_trials": 20000,
+      "absolute_difference": 0.0010109823835326853
+    },
+    {
+      "peer_failure_annual": 0.5,
+      "replication_factor": 3,
+      "repair_mean_days": 365,
+      "ctmc_probability": 0.07601143972419053,
+      "monte_carlo_probability": 0.07505,
+      "monte_carlo_standard_error": 0.0018630284149738564,
+      "monte_carlo_losses": 1501,
+      "monte_carlo_trials": 20000,
+      "absolute_difference": 0.0009614397241905215
+    }
+  ]
+}
