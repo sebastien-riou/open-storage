@@ -13,3 +13,4 @@ Throwaway experiments to answer design questions. Spike code is never promoted t
 | S5 | PDP scheme overhead: MAC-based spot checks vs Merkle-only, cost per GB verified; tune ADR-0014 defaults | docs/06, ADR-0014 |
 | S6 | Home node footprint: can the agent run well inside Freebox VM/Docker constraints (RAM-limited) and on a Raspberry Pi? Measure idle RAM, CPU, disk I/O. | ADR-0005, docs/02 |
 | S7 | Hybrid PQC performance and size impact: ML-KEM-768 handshake latency on phone/box hardware; ML-DSA-65 manifest bloat on a 10k-file folder; recovery-phrase derivation time for the hybrid key tree | ADR-0008, docs/03 |
+| S8 | Conflict-resolution validation: hybrid logical clock skew, concurrent edits, delete/edit cases, folder conflicts, and online-only cached versions | ADR-0017, docs/04 |

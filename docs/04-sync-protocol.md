@@ -8,6 +8,7 @@ Status: draft
 - Sync is bidirectional, asynchronous, and assumes devices are rarely online at the same time. No device is special; any connected subset converges.
 - Selective sync (ADR-0012) allows some devices to keep only online-only placeholders instead of all content.
 - Chunk format and identifiers are defined in ADR-0015. Per-device presence is local cache metadata, not part of the signed vault manifest.
+- Conflict resolution is defined in ADR-0017: versioned last-writer-wins with conflict copies.
 
 ## Device states and the complete-copy invariant
 
@@ -24,7 +25,7 @@ At least one complete copy must exist in the user's own storage, on a device or 
 
 - Watch filesystem events where available (inotify, FSEvents, ReadDirectoryChangesW) plus periodic full scans as fallback, including on mobile.
 - Chunk-level diffs use fixed-size chunks from ADR-0015: only changed chunks are transferred. Insertions into large files may require re-chunking subsequent chunks.
-- Manifests, renames, deletions, and placeholder state synchronize even when content is online-only.
+- Manifests, renames, deletions, version history, and placeholder state synchronize even when content is online-only.
 
 ## Selective sync behavior
 
@@ -33,15 +34,16 @@ At least one complete copy must exist in the user's own storage, on a device or 
 - **Creating or editing**: requires local chunks. An online-only file must be downloaded first; if it cannot be downloaded, editing is blocked.
 - **Eviction**: only online-only cached chunks may be evicted for disk pressure or a manual free-up-space action. Available offline content is never automatically evicted, and the last complete copy is protected.
 
-## Conflict resolution (ADR pending)
+## Conflict resolution (ADR-0017)
 
-Options:
-
-1. Last-writer-wins with timestamps plus kept conflict copy files. Simple and understandable.
-2. Version vectors per file with explicit conflict UI. More correct, more complex.
-3. CRDTs per file type, such as text merging. Best UX but a large engineering cost.
-
-Lean towards option 1 for v1 with robust version history; revisit per-file-type CRDTs later. An online-only placeholder follows the latest manifest. A previously cached version edited offline becomes a conflict copy.
+- Each file version has a parent version ID, content manifest reference, hybrid logical clock timestamp, device ID, and device signature.
+- Sequential versions are applied in order. Concurrent versions with the same parent but different content are detected during merge.
+- The winner is selected by hybrid logical clock timestamp with device ID as deterministic tie-breaker. The losing version is preserved as a conflict copy in a reserved conflicts area and in version history.
+- Hybrid logical clocks avoid reliance on wall-clock accuracy. Device signatures provide attribution.
+- Delete versus edit: deletion applies to the main view, but the edited version is preserved as a conflict copy for restore.
+- Rename and edit conflicts use the same ordering rule for names and content versions. Folder metadata uses the same rule; folder contents merge recursively.
+- Online-only placeholders reference the latest manifest. Editing an older cached version offline follows the normal concurrency rules, and the losing version is preserved as a conflict copy.
+- Conflict copies and version history are retained according to vault policy. Synchronization never automatically deletes a referenced conflict copy.
 
 ## Mobile constraints
 
@@ -61,4 +63,4 @@ Lean towards option 1 for v1 with robust version history; revisit per-file-type 
 - Default selective-sync UI: per folder, per file, or both.
 - Automatic eviction thresholds and whether users can disable them.
 - Whether the home node should be the preferred primary full-copy device when present.
-- Conflict resolution decision in the pending ADR.
+- Version and conflict-copy retention policy.

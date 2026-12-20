@@ -30,7 +30,7 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0005: home node (French internet boxes and friends) is a first-class device class
 - ADR-0006: envelope encryption with per-container keys; key wrapping is the only sharing primitive
 - ADR-0007: snapshot bundles at MVP, identity shares as fast-follow
-- ADR-0008: post-quantum cryptography from day one, hybrid schemes per EU guidance
+- ADR-0008: post-quantum cryptography from day one, hybrid signatures per EU guidance
 - ADR-0009: crypto-agility as a format and process requirement
 - ADR-0010: recovery phrase as root of trust; QR enrollment without raw root keys
 - ADR-0011: service providers may operate storage for subscribers; official app remains the client
@@ -38,7 +38,8 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0013: discovery-only directory servers with signed pseudonymous identity records and a stable user identity key
 - ADR-0014: default and negotiable replication and integrity-checking policy
 - ADR-0015: fixed-size chunks and versioned chunk store format
-- ADR-0016: AES-256-GCM as the default chunk encryption suite, superseding the ADR-0015 default-suite clause
+- ADR-0016: AES-256-GCM as the default chunk encryption suite
+- ADR-0017: versioned last-writer-wins with hybrid logical timestamps and preserved conflict copies
 
 ## Feasibility spikes
 
