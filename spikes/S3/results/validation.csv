@@ -1,0 +1,14 @@
+check,status
+reconstruction:usr__lib__x86_64-linux-gnu__libcrypto.so.3,pass
+reconstruction:usr__bin__rg,pass
+reconstruction:usr__bin__perl5.40.1,pass
+reconstruction:usr__lib__x86_64-linux-gnu__libapt-pkg.so.7.0.0,pass
+reconstruction:usr__lib__x86_64-linux-gnu__libstdc++.so.6.0.33,pass
+reconstruction:usr__lib__x86_64-linux-gnu__libgnutls.so.30.40.3,pass
+reconstruction:usr__bin__bash,pass
+reconstruction:usr__bin__zstd,pass
+reconstruction:usr__share__doc__perl-base__copyright,pass
+reconstruction:usr__share__doc__libc-bin__copyright,pass
+insertion_reconstruction:random,pass
+insertion_reconstruction:varied_text,pass
+insertion_reconstruction:repetitive_text,pass

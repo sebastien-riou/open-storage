@@ -1,0 +1,11 @@
+file_id,source_path,size_bytes,sha256
+usr__lib__x86_64-linux-gnu__libcrypto.so.3,/usr/lib/x86_64-linux-gnu/libcrypto.so.3,6517312,8bb5f3fdffe280d4453eb79a4663c2c47af70b7c247fe2e94e2da703cee1fd3d
+usr__bin__rg,/usr/bin/rg,5266104,55f963c480771ef14d4400664433f63e36e16d41c56ab44410c9521f2736763a
+usr__bin__perl5.40.1,/usr/bin/perl5.40.1,3935376,b85210f03baeb859ee20b1324e59497f27f319eda9e2d3d1ecd163a79d884a7d
+usr__lib__x86_64-linux-gnu__libapt-pkg.so.7.0.0,/usr/lib/x86_64-linux-gnu/libapt-pkg.so.7.0.0,2580592,d3dca8bc35a1addcc03808792768ce82ca59bb3623f8053e58b3402ac5898974
+usr__lib__x86_64-linux-gnu__libstdc++.so.6.0.33,/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33,2497768,972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00
+usr__lib__x86_64-linux-gnu__libgnutls.so.30.40.3,/usr/lib/x86_64-linux-gnu/libgnutls.so.30.40.3,2246712,4b14edde42e7cbeefd8a6d88d035e096f2e6412a535388bb1d073a1c196e2822
+usr__bin__bash,/usr/bin/bash,1298416,223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f
+usr__bin__zstd,/usr/bin/zstd,1422872,3db77c98f0ff3f06c6216116c57af09f3e668e0655172f9be983ee0737d2d9b0
+usr__share__doc__perl-base__copyright,/usr/share/doc/perl-base/copyright,109644,8adf04cb72ca0719dee8fdb8d711768548d10373905eac21e8a640881c230257
+usr__share__doc__libc-bin__copyright,/usr/share/doc/libc-bin/copyright,51200,f5788886720a2605a946e81d571e6c8162b09f58d2e2ceb8d36e5768fccd850d

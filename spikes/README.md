@@ -8,7 +8,7 @@ Throwaway experiments to answer design questions. Spike code is never promoted t
 |---|---|---|
 | S1 | In progress: system-visible mobile storage provider, on-demand reads and writes, and external-editor integration without continuous background sync. See [S1](S1/README.md). Provider and device validation are pending. | docs/04, ADR-0012, ADR-0017 |
 | S2 | Parked at Sebastien's request: crypto library selection and LeanCrypto integration. The throwaway harness is assumed successful for planning only and was not executed; no production library is selected. See [S2](S2/README.md). | docs/03, ADR-0008, ADR-0009, ADR-0015, ADR-0016, ADR-0005 |
-| S3 | Fixed 4 MiB chunk benchmark vs content-defined alternative: throughput, manifest overhead, insertion behavior, and on-demand latency | ADR-0015, docs/02 |
+| S3 | Completed limited benchmark: fixed 4 MiB remains provisional; CDC insertion results are mixed and the throwaway Python throughput comparison is not decision-grade. See [S3](S3/README.md). No ADR change; S6 is the recommended next spike. | ADR-0015, docs/02 |
 | S4 | NAT traversal success rate hole-punching vs relay dependency | docs/02, 05 |
 | S5 | Completed: durability model and integrity-check overhead. See [S5](S5/README.md). ADR-0018 sets the default remote replication factor to 4; challenge and shard parameters remain planning guidance. | docs/06, ADR-0014, ADR-0018, docs/11 |
 | S6 | Home node footprint: can the agent run well inside Freebox VM/Docker constraints (RAM-limited) and on a Raspberry Pi? Measure idle RAM, CPU, disk I/O. | ADR-0005, docs/02 |

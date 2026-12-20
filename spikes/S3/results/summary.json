@@ -1,0 +1,331 @@
+{
+  "status": "completed throwaway benchmark; ADR-0015 unchanged pending review",
+  "parameters": {
+    "fixed_chunk_bytes": 4194304,
+    "cdc": {
+      "type": "throwaway Gear hash",
+      "min_bytes": 1048576,
+      "target_bytes_approx": 4194304,
+      "max_bytes": 8388608,
+      "mask_bits": 22
+    },
+    "repeat_count": 3,
+    "baseline_manifest_entry_bytes": 120,
+    "manifest_model": "48 fixed field bytes + wrapped key bytes + 8 algorithm ID bytes; not an ADR byte-layout decision",
+    "latency_model": "sequential requests: chunk_count * RTT + file_bytes / bandwidth; no manifest, encryption, or transport overhead",
+    "insertion_model": "plaintext chunk hash reuse with retained old blobs; fresh ciphertext for new chunks; no cross-file dedup assumption"
+  },
+  "corpus": {
+    "files": 10,
+    "total_bytes": 25925996,
+    "source": "local Linux binaries and text files; environment-specific paths and hashes are in corpus.csv"
+  },
+  "throughput_summary": [
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "total_bytes": 77777988,
+      "total_elapsed_seconds": 10.131701000999328,
+      "mean_file_throughput_mib_s": 7.481003334369225,
+      "median_file_throughput_mib_s": 7.442565619464516,
+      "min_file_throughput_mib_s": 6.788197266974869,
+      "max_file_throughput_mib_s": 8.054273836456138,
+      "weighted_throughput_mib_s": 7.321067758517288
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "total_bytes": 77777988,
+      "total_elapsed_seconds": 0.007714428999634038,
+      "mean_file_throughput_mib_s": 1449524.9428916546,
+      "median_file_throughput_mib_s": 304002.4924007029,
+      "min_file_throughput_mib_s": 2328.305560165327,
+      "max_file_throughput_mib_s": 8914651.29362916,
+      "weighted_throughput_mib_s": 9615.082275158962
+    }
+  ],
+  "chunk_summary": [
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "files": 10,
+      "total_bytes": 25925996,
+      "total_chunks": 11,
+      "mean_chunks_per_file": 1.1,
+      "mean_file_mean_chunk_bytes": 2266734.0,
+      "corpus_mean_chunk_bytes": 2356908.727272727
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "files": 10,
+      "total_bytes": 25925996,
+      "total_chunks": 12,
+      "mean_chunks_per_file": 1.2,
+      "mean_file_mean_chunk_bytes": 2003428.8,
+      "corpus_mean_chunk_bytes": 2160499.6666666665
+    }
+  ],
+  "manifest_summary": [
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "total_bytes": 25925996,
+      "total_chunks": 11,
+      "total_manifest_entry_bytes": 1320,
+      "manifest_overhead_ratio": 5.091414810061685e-05
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "total_bytes": 25925996,
+      "total_chunks": 12,
+      "total_manifest_entry_bytes": 1440,
+      "manifest_overhead_ratio": 5.554270701885474e-05
+    }
+  ],
+  "latency_summary": [
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "scenario": "lan_planning",
+      "total_chunks": 11,
+      "total_fetch_bytes": 25925996,
+      "total_modeled_latency_seconds": 0.2582495651245117,
+      "mean_file_latency_seconds": 0.025824956512451168
+    },
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "scenario": "mobile_planning",
+      "total_chunks": 11,
+      "total_fetch_bytes": 25925996,
+      "total_modeled_latency_seconds": 6.044991302490234,
+      "mean_file_latency_seconds": 0.6044991302490235
+    },
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "scenario": "wan_planning",
+      "total_chunks": 11,
+      "total_fetch_bytes": 25925996,
+      "total_modeled_latency_seconds": 3.022495651245117,
+      "mean_file_latency_seconds": 0.30224956512451173
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "scenario": "lan_planning",
+      "total_chunks": 12,
+      "total_fetch_bytes": 25925996,
+      "total_modeled_latency_seconds": 0.2592495651245117,
+      "mean_file_latency_seconds": 0.02592495651245117
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "scenario": "mobile_planning",
+      "total_chunks": 12,
+      "total_fetch_bytes": 25925996,
+      "total_modeled_latency_seconds": 6.144991302490234,
+      "mean_file_latency_seconds": 0.6144991302490234
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "scenario": "wan_planning",
+      "total_chunks": 12,
+      "total_fetch_bytes": 25925996,
+      "total_modeled_latency_seconds": 3.072495651245117,
+      "mean_file_latency_seconds": 0.3072495651245117
+    }
+  ],
+  "insertion_summary": [
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "insertion_position": "end",
+      "cases": 3,
+      "mean_reused_fraction": 0.6944444444444445,
+      "mean_reupload_fraction": 0.21333778532197303,
+      "total_modeled_reupload_bytes": 8221097
+    },
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "insertion_position": "middle",
+      "cases": 3,
+      "mean_reused_fraction": 0.5277777777777778,
+      "mean_reupload_fraction": 0.4932216163407186,
+      "total_modeled_reupload_bytes": 19006585
+    },
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "insertion_position": "start",
+      "cases": 3,
+      "mean_reused_fraction": 0.44047619047619047,
+      "mean_reupload_fraction": 0.5659197415127025,
+      "total_modeled_reupload_bytes": 21808050
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "insertion_position": "end",
+      "cases": 3,
+      "mean_reused_fraction": 0.75,
+      "mean_reupload_fraction": 0.020418839852657755,
+      "total_modeled_reupload_bytes": 786852
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "insertion_position": "middle",
+      "cases": 3,
+      "mean_reused_fraction": 0.25,
+      "mean_reupload_fraction": 0.6734729466175526,
+      "total_modeled_reupload_bytes": 25952676
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "insertion_position": "start",
+      "cases": 3,
+      "mean_reused_fraction": 0.0,
+      "mean_reupload_fraction": 1.0,
+      "total_modeled_reupload_bytes": 38535588
+    }
+  ],
+  "synthetic_chunk_summary": [
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "cases": 3,
+      "total_bytes": 37749105,
+      "total_chunks": 12,
+      "mean_chunks_per_case": 4.0,
+      "corpus_mean_chunk_bytes": 3145758.75
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "cases": 3,
+      "total_bytes": 37749105,
+      "total_chunks": 12,
+      "mean_chunks_per_case": 4.0,
+      "corpus_mean_chunk_bytes": 3145758.75
+    }
+  ],
+  "synthetic_manifest_summary": [
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "total_bytes": 37749105,
+      "total_chunks": 12,
+      "total_manifest_entry_bytes": 1440,
+      "manifest_overhead_ratio": 3.814659976706733e-05
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "total_bytes": 37749105,
+      "total_chunks": 12,
+      "total_manifest_entry_bytes": 1440,
+      "manifest_overhead_ratio": 3.814659976706733e-05
+    }
+  ],
+  "synthetic_latency_summary": [
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "scenario": "lan_planning",
+      "total_chunks": 12,
+      "total_fetch_bytes": 37749105,
+      "total_modeled_latency_seconds": 0.3720035190582276,
+      "mean_case_latency_seconds": 0.1240011730194092
+    },
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "scenario": "mobile_planning",
+      "total_chunks": 12,
+      "total_fetch_bytes": 37749105,
+      "total_modeled_latency_seconds": 8.40007038116455,
+      "mean_case_latency_seconds": 2.8000234603881835
+    },
+    {
+      "algorithm": "cdc_gear_1_4_8mib",
+      "scenario": "wan_planning",
+      "total_chunks": 12,
+      "total_fetch_bytes": 37749105,
+      "total_modeled_latency_seconds": 4.200035190582275,
+      "mean_case_latency_seconds": 1.4000117301940918
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "scenario": "lan_planning",
+      "total_chunks": 12,
+      "total_fetch_bytes": 37749105,
+      "total_modeled_latency_seconds": 0.3720035190582276,
+      "mean_case_latency_seconds": 0.1240011730194092
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "scenario": "mobile_planning",
+      "total_chunks": 12,
+      "total_fetch_bytes": 37749105,
+      "total_modeled_latency_seconds": 8.40007038116455,
+      "mean_case_latency_seconds": 2.8000234603881835
+    },
+    {
+      "algorithm": "fixed_4mib",
+      "scenario": "wan_planning",
+      "total_chunks": 12,
+      "total_fetch_bytes": 37749105,
+      "total_modeled_latency_seconds": 4.200035190582275,
+      "mean_case_latency_seconds": 1.4000117301940918
+    }
+  ],
+  "validation": {
+    "rows": 13,
+    "all_pass": true,
+    "checks": [
+      {
+        "check": "reconstruction:usr__lib__x86_64-linux-gnu__libcrypto.so.3",
+        "status": "pass"
+      },
+      {
+        "check": "reconstruction:usr__bin__rg",
+        "status": "pass"
+      },
+      {
+        "check": "reconstruction:usr__bin__perl5.40.1",
+        "status": "pass"
+      },
+      {
+        "check": "reconstruction:usr__lib__x86_64-linux-gnu__libapt-pkg.so.7.0.0",
+        "status": "pass"
+      },
+      {
+        "check": "reconstruction:usr__lib__x86_64-linux-gnu__libstdc++.so.6.0.33",
+        "status": "pass"
+      },
+      {
+        "check": "reconstruction:usr__lib__x86_64-linux-gnu__libgnutls.so.30.40.3",
+        "status": "pass"
+      },
+      {
+        "check": "reconstruction:usr__bin__bash",
+        "status": "pass"
+      },
+      {
+        "check": "reconstruction:usr__bin__zstd",
+        "status": "pass"
+      },
+      {
+        "check": "reconstruction:usr__share__doc__perl-base__copyright",
+        "status": "pass"
+      },
+      {
+        "check": "reconstruction:usr__share__doc__libc-bin__copyright",
+        "status": "pass"
+      },
+      {
+        "check": "insertion_reconstruction:random",
+        "status": "pass"
+      },
+      {
+        "check": "insertion_reconstruction:varied_text",
+        "status": "pass"
+      },
+      {
+        "check": "insertion_reconstruction:repetitive_text",
+        "status": "pass"
+      }
+    ]
+  },
+  "limitations": [
+    "In-memory chunking only; disk I/O, AES-GCM, key wrapping, manifest encryption/signatures, and network transport are excluded.",
+    "Real-file corpus is environment-specific and not a representative measurement of all user data.",
+    "Throughput compares these two throwaway Python implementations, not intrinsic algorithm speed: fixed chunking uses C-level slicing while Gear CDC uses a per-byte Python loop.",
+    "Latency scenarios are planning assumptions, not measured network conditions.",
+    "CDC parameters are provisional and the Gear implementation is not a production FastCDC implementation.",
+    "Random per-chunk encryption prevents assuming cross-file deduplication of independently encrypted chunks."
+  ]
+}

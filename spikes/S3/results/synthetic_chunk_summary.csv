@@ -1,0 +1,3 @@
+algorithm,cases,total_bytes,total_chunks,mean_chunks_per_case,corpus_mean_chunk_bytes
+cdc_gear_1_4_8mib,3,37749105,12,4.0,3145758.75
+fixed_4mib,3,37749105,12,4.0,3145758.75

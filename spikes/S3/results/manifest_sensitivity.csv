@@ -1,0 +1,7 @@
+algorithm,wrapped_key_bytes,modeled_entry_bytes,total_chunks,total_manifest_entry_bytes,manifest_overhead_ratio
+fixed_4mib,64,120,12,1440,5.554270701885474e-05
+fixed_4mib,128,184,12,2208,8.516548409557728e-05
+fixed_4mib,1088,1144,12,13728,0.0005295071402464152
+cdc_gear_1_4_8mib,64,120,11,1320,5.091414810061685e-05
+cdc_gear_1_4_8mib,128,184,11,2024,7.806836042094583e-05
+cdc_gear_1_4_8mib,1088,1144,11,12584,0.0004853815452258806

@@ -1,0 +1,3 @@
+algorithm,total_bytes,total_chunks,total_manifest_entry_bytes,manifest_overhead_ratio
+cdc_gear_1_4_8mib,37749105,12,1440,3.814659976706733e-05
+fixed_4mib,37749105,12,1440,3.814659976706733e-05

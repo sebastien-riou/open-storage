@@ -1,0 +1,7 @@
+algorithm,insertion_position,cases,mean_reused_fraction,mean_reupload_fraction,total_modeled_reupload_bytes
+cdc_gear_1_4_8mib,end,3,0.6944444444444445,0.21333778532197303,8221097
+cdc_gear_1_4_8mib,middle,3,0.5277777777777778,0.4932216163407186,19006585
+cdc_gear_1_4_8mib,start,3,0.44047619047619047,0.5659197415127025,21808050
+fixed_4mib,end,3,0.75,0.020418839852657755,786852
+fixed_4mib,middle,3,0.25,0.6734729466175526,25952676
+fixed_4mib,start,3,0.0,1.0,38535588

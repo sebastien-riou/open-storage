@@ -1,0 +1,7 @@
+case,algorithm,size_bytes,chunk_count,mean_chunk_bytes,median_chunk_bytes,min_chunk_bytes,max_chunk_bytes
+random,fixed_4mib,12583035,4,3145758.75,4194304.0,123,4194304
+random,cdc_gear_1_4_8mib,12583035,4,3145758.75,3184053.0,2804012,3410917
+varied_text,fixed_4mib,12583035,4,3145758.75,4194304.0,123,4194304
+varied_text,cdc_gear_1_4_8mib,12583035,6,2097172.5,2128722.5,274232,3786275
+repetitive_text,fixed_4mib,12583035,4,3145758.75,4194304.0,123,4194304
+repetitive_text,cdc_gear_1_4_8mib,12583035,2,6291517.5,6291517.5,4194427,8388608
