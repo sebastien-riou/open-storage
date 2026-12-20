@@ -6,7 +6,8 @@ Status: draft. Canonical encoding for the docs/12 schema version 1 and ADR-0023 
 
 - All integers are big-endian. `u8` is 1 byte, `u32` is 4 bytes, and `u64` is 8 bytes.
 - Every variable-length field is a `u32` byte length followed by that many bytes. There is no padding, map ordering, or trailing data.
-- Algorithm identifiers and human-readable details are UTF-8. A domain_id is exactly 16 bytes. An attestation_id is exactly 32 bytes and is the SHA-256 of the full canonical attestation record including its signature field.
+- Algorithm identifiers and human-readable details are UTF-8.
+- A domain_id is exactly 16 raw bytes and an attestation_id is exactly 32 raw bytes, both without a length prefix. An attestation_id is the SHA-256 of the full canonical attestation record including its signature field.
 - Optional fields use a `u8` presence flag: 0 means absent and 1 means present. A present optional field follows immediately.
 - Timestamps are `u64` seconds since the Unix epoch in UTC.
 - Fields appear in the listed order. Parsers reject non-canonical encodings and trailing bytes.
@@ -67,7 +68,7 @@ Fields in order:
 2. placement_unit: length-prefixed bytes
 3. failure_domain_policy: `u8`
 4. excluded_domain_count: `u32`
-5. excluded_domain_ids: excluded_domain_count length-prefixed 16-byte domain IDs
+5. excluded_domain_ids: excluded_domain_count consecutive 16-byte domain IDs, without per-item length prefixes
 6. replication_factor: `u32`
 7. check_interval_seconds: `u32`
 
@@ -82,7 +83,7 @@ Fields in order:
 3. replica_id: length-prefixed bytes
 4. subject
 5. failure_domain_count: `u32`
-6. failure_domain_ids: failure_domain_count length-prefixed 16-byte domain IDs
+6. failure_domain_ids: failure_domain_count consecutive 16-byte domain IDs, without per-item length prefixes
 7. failure_domain_policy: `u8`
 8. metadata_expires_at: `u64`
 9. recorded_at: `u64`

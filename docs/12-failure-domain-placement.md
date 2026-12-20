@@ -16,12 +16,9 @@ Each storage peer advertises a versioned, signed record. User-owned devices use 
 |---|---|---|
 | schema_version | yes | Version of this advertisement structure. |
 | subject | yes | Signature algorithm identifier and public key for the peer identity. |
-| failure_domains | yes | Non-empty list when known; empty means unknown. Each item contains domain_id, domain_kind, and optional detail. |
-| domain_kind | yes | data_center, availability_zone, asn, home_isp, or other. |
-| domain_id | yes | 16-byte opaque domain identifier. Strict external placement requires a registry-issued ID. |
-| domain_detail | no | Optional human-readable detail. Exact infrastructure identifiers are not required. |
+| failure_domains | yes | Non-empty list when known; empty means unknown. Each item contains domain_kind (data_center, availability_zone, asn, home_isp, or other), a 16-byte opaque domain_id, and optional detail. Strict external placement requires a registry-issued ID. |
 | expires_at | yes | Expiry after which the advertisement is unknown. |
-| attestation | no | SHA-256 attestation ID. Required for strict external placement under ADR-0023. |
+| attestation_id | no | SHA-256 attestation ID. Required for strict external placement under ADR-0023. |
 | signature | yes | Signature over the canonical advertisement. |
 
 ## Domain ID issuance and attestation
