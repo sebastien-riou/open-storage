@@ -1,0 +1,198 @@
+{
+  "environment": {
+    "cgroup_cpu_max": "100000 100000",
+    "cgroup_memory_max_bytes": "1090519040",
+    "logical_cpus": 2,
+    "machine": "x86_64",
+    "mem_total_kib": 3195624,
+    "note": "Sandbox baseline only; not Freebox, Raspberry Pi, Docker, or agent measurements.",
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "work_filesystem": {
+      "filesystem_type": "fuse.rclone",
+      "mount_point": "/home/user/tool-results"
+    }
+  },
+  "idle": [
+    {
+      "case": "idle_unconstrained",
+      "cpu_percent_of_one_cpu": 0.0,
+      "cpu_sample_resolution_percent": 0.19996905674816215,
+      "cpu_seconds": 0.0,
+      "cpu_tick_hz": 100,
+      "memory_limit_mib": null,
+      "rchar_delta": 0,
+      "read_bytes_delta": 0,
+      "rss_end_kib": 18396,
+      "rss_high_water_kib": 18396,
+      "rss_start_kib": 18396,
+      "sample_seconds": 5.000773701000071,
+      "wchar_delta": 0,
+      "write_bytes_delta": 0
+    },
+    {
+      "case": "idle_256mib_address_space",
+      "cpu_percent_of_one_cpu": 0.0,
+      "cpu_sample_resolution_percent": 0.19998397536405296,
+      "cpu_seconds": 0.0,
+      "cpu_tick_hz": 100,
+      "memory_limit_mib": 256,
+      "rchar_delta": 0,
+      "read_bytes_delta": 0,
+      "rss_end_kib": 18532,
+      "rss_high_water_kib": 18532,
+      "rss_start_kib": 18532,
+      "sample_seconds": 5.000400647999868,
+      "wchar_delta": 0,
+      "write_bytes_delta": 0
+    },
+    {
+      "case": "idle_128mib_address_space",
+      "cpu_percent_of_one_cpu": 0.0,
+      "cpu_sample_resolution_percent": 0.19998366197477385,
+      "cpu_seconds": 0.0,
+      "cpu_tick_hz": 100,
+      "memory_limit_mib": 128,
+      "rchar_delta": 0,
+      "read_bytes_delta": 0,
+      "rss_end_kib": 18412,
+      "rss_high_water_kib": 18412,
+      "rss_start_kib": 18412,
+      "sample_seconds": 5.000408483999763,
+      "wchar_delta": 0,
+      "write_bytes_delta": 0
+    }
+  ],
+  "io": [
+    {
+      "actual_sha256": "281e519df3077b557c6b03f5da83c4e8d397219259615dd7c3308f89cae8f2a6",
+      "address_space_limit_bytes": null,
+      "application_bytes_read": 67108864,
+      "application_bytes_written": 67108864,
+      "case": "io_unconstrained",
+      "cpu_system_seconds": 0.06,
+      "cpu_user_seconds": 0.06,
+      "expected_sha256": "281e519df3077b557c6b03f5da83c4e8d397219259615dd7c3308f89cae8f2a6",
+      "file_size_bytes": 67108864,
+      "fsync_seconds": 0.0003204770000593271,
+      "hash_match": true,
+      "max_rss_kib": 69828,
+      "memory_limit_mib": null,
+      "rchar_delta": 67108962,
+      "read_bytes_delta": 0,
+      "read_hash_mib_s": 24.7510358086078,
+      "read_hash_seconds": 2.585750370000369,
+      "returncode": 0,
+      "stderr": "",
+      "total_seconds": 3.047139322000021,
+      "wchar_delta": 67108864,
+      "write_bytes_delta": 67108864,
+      "write_loop_seconds": 0.461067895999804,
+      "write_mib_s": 138.7117746029958,
+      "write_seconds": 0.46138837299986335
+    },
+    {
+      "actual_sha256": "281e519df3077b557c6b03f5da83c4e8d397219259615dd7c3308f89cae8f2a6",
+      "address_space_limit_bytes": 268435456,
+      "application_bytes_read": 67108864,
+      "application_bytes_written": 67108864,
+      "case": "io_256mib_address_space",
+      "cpu_system_seconds": 0.06,
+      "cpu_user_seconds": 0.07,
+      "expected_sha256": "281e519df3077b557c6b03f5da83c4e8d397219259615dd7c3308f89cae8f2a6",
+      "file_size_bytes": 67108864,
+      "fsync_seconds": 0.00035475699996823096,
+      "hash_match": true,
+      "max_rss_kib": 69828,
+      "memory_limit_mib": 256,
+      "rchar_delta": 67108962,
+      "read_bytes_delta": 0,
+      "read_hash_mib_s": 25.95886011051723,
+      "read_hash_seconds": 2.4654395349998595,
+      "returncode": 0,
+      "stderr": "",
+      "total_seconds": 2.666030392999801,
+      "wchar_delta": 67108864,
+      "write_bytes_delta": 67108864,
+      "write_loop_seconds": 0.20023554599993076,
+      "write_mib_s": 319.0582946576048,
+      "write_seconds": 0.200590302999899
+    },
+    {
+      "actual_sha256": "281e519df3077b557c6b03f5da83c4e8d397219259615dd7c3308f89cae8f2a6",
+      "address_space_limit_bytes": 134217728,
+      "application_bytes_read": 67108864,
+      "application_bytes_written": 67108864,
+      "case": "io_128mib_address_space",
+      "cpu_system_seconds": 0.06,
+      "cpu_user_seconds": 0.06999999999999999,
+      "expected_sha256": "281e519df3077b557c6b03f5da83c4e8d397219259615dd7c3308f89cae8f2a6",
+      "file_size_bytes": 67108864,
+      "fsync_seconds": 0.0004250619999766059,
+      "hash_match": true,
+      "max_rss_kib": 69828,
+      "memory_limit_mib": 128,
+      "rchar_delta": 67108962,
+      "read_bytes_delta": 0,
+      "read_hash_mib_s": 26.164984765227768,
+      "read_hash_seconds": 2.4460170940001262,
+      "returncode": 0,
+      "stderr": "",
+      "total_seconds": 2.671472322000227,
+      "wchar_delta": 67108864,
+      "write_bytes_delta": 67108864,
+      "write_loop_seconds": 0.22502926300012405,
+      "write_mib_s": 283.87124531752244,
+      "write_seconds": 0.22545432500010065
+    }
+  ],
+  "limitations": [
+    "No home-node agent implementation exists in this docs-first spike.",
+    "The idle process and I/O workload are harness baselines, not product measurements.",
+    "RLIMIT_AS does not reproduce a container or device memory limit.",
+    "The sandbox is x86_64 KVM; no ARM, Freebox, Docker, or target-disk validation was performed.",
+    "Filesystem and page-cache behavior may differ from SD cards, USB disks, and Freebox storage."
+  ],
+  "parameters": {
+    "chunk_size_bytes": 4194304,
+    "idle_seconds": 5.0,
+    "io_bytes": 67108864,
+    "io_chunks": 16,
+    "memory_limit_semantics": "RLIMIT_AS address-space limit, not a cgroup RSS limit",
+    "memory_limits_mib": [
+      null,
+      256,
+      128
+    ]
+  },
+  "status": "local throwaway baseline; target hardware and agent validation pending",
+  "validation": {
+    "all_pass": true,
+    "checks": [
+      {
+        "check": "idle_sample:idle_unconstrained",
+        "status": "pass"
+      },
+      {
+        "check": "idle_sample:idle_256mib_address_space",
+        "status": "pass"
+      },
+      {
+        "check": "idle_sample:idle_128mib_address_space",
+        "status": "pass"
+      },
+      {
+        "check": "io_reconstruction:io_unconstrained",
+        "status": "pass"
+      },
+      {
+        "check": "io_reconstruction:io_256mib_address_space",
+        "status": "pass"
+      },
+      {
+        "check": "io_reconstruction:io_128mib_address_space",
+        "status": "pass"
+      }
+    ]
+  }
+}

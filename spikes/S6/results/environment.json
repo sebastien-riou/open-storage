@@ -1,0 +1,14 @@
+{
+  "cgroup_cpu_max": "100000 100000",
+  "cgroup_memory_max_bytes": "1090519040",
+  "logical_cpus": 2,
+  "machine": "x86_64",
+  "mem_total_kib": 3195624,
+  "note": "Sandbox baseline only; not Freebox, Raspberry Pi, Docker, or agent measurements.",
+  "platform": "Linux-6.18.62-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "work_filesystem": {
+    "filesystem_type": "fuse.rclone",
+    "mount_point": "/home/user/tool-results"
+  }
+}

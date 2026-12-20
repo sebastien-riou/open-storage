@@ -1,0 +1,7 @@
+check,status
+idle_sample:idle_unconstrained,pass
+idle_sample:idle_256mib_address_space,pass
+idle_sample:idle_128mib_address_space,pass
+io_reconstruction:io_unconstrained,pass
+io_reconstruction:io_256mib_address_space,pass
+io_reconstruction:io_128mib_address_space,pass
