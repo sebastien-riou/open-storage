@@ -2,16 +2,17 @@
 
 Status: draft
 
-## MVP (v1): private multi-device sync + snapshot sharing
+## MVP (v1): private multi-device sync + selective sync + snapshot sharing
 
 - Apps: iOS, Android, Windows, macOS, Linux.
 - One vault (later: multiple folders), synced across the user's own devices.
 - Client-side encryption of everything, chunk-based store, manifests, version history.
 - Envelope encryption with per-container keys from day one (ADR-0006): the store format carries wrapped keys even though live sharing is not wired up yet.
+- **Selective sync** (ADR-0012): online-only placeholders, verified on-demand downloads, available-offline pinning, and the complete-copy invariant.
 - Conflict handling: last-writer-wins with kept conflict copies.
 - Device management: per-device keys, QR enrollment, wrapped root distribution, recovery phrase setup and restore test (ADR-0010).
 - Metered-network policies, basic bandwidth limits.
-- **Home node support** (ADR-0005): headless Linux agent installable as a Docker image and as a plain package; acts as always-on durability anchor and LAN sync hub. Covers French internet boxes via their Docker/VM support (Freebox Delta/Pop/Ultra), NAS, Raspberry Pi, and any always-on Linux device. Freebox OS native packaging is a fast-follow.
+- **Home node support** (ADR-0005): headless Linux agent installable as a Docker image and as a plain package; acts as always-on durability anchor, LAN sync hub, and preferred primary full copy. Covers French internet boxes via their Docker/VM support (Freebox Delta/Pop/Ultra), NAS, Raspberry Pi, and any always-on Linux device. Freebox OS native packaging is a fast-follow.
 - **Snapshot sharing** (ADR-0007): encrypted bundle export/import, passphrase-wrapped (or recipient public key when known). Semantics: a copy, no revocation, stated plainly in the UI.
 
 ## Fast-follows (designed now, shipped after MVP)
@@ -22,7 +23,7 @@ Explicitly NOT in MVP: live app-to-app sharing, read-write shared folders, publi
 
 ## Why sync-first still holds
 
-- It is a complete, useful product on its own; snapshot sharing adds reach without new protocol.
+- It is a complete, useful product on its own; selective sync and snapshot sharing add reach without new protocol.
 - It de-risks the hardest shared infrastructure (chunk store, keys, sync, mobile background execution).
 - Live sharing then reuses the same chunk store, key wrapping, and transport.
 
@@ -31,7 +32,7 @@ Explicitly NOT in MVP: live app-to-app sharing, read-write shared folders, publi
 1. Docs pass: all docs/00-10 reviewed; remaining ADRs on chunking and conflict details decided.
 2. Spikes: mobile background sync feasibility; crypto lib selection; chunk store benchmark; headless agent footprint on box-class hardware.
 3. Prototype: two desktops syncing an encrypted folder end-to-end.
-4. Alpha: four platforms syncing, recovery and QR enrollment flows tested, bundle export/import working.
+4. Alpha: four platforms syncing, recovery and QR enrollment flows tested, selective sync and bundle export/import working.
 5. Beta: durability drill (destroy a device mid-flight), metered networks, version history UI, home node on a real Freebox.
 
 ## Definition of done for MVP
@@ -40,4 +41,5 @@ Explicitly NOT in MVP: live app-to-app sharing, read-write shared folders, publi
 - Home node usable on at least one real French box (Freebox) plus a generic Linux device.
 - Snapshot bundle exchange verified across all five platforms (export on one OS, import on another).
 - Recovery phrase restore and QR device enrollment verified across all five platforms.
+- Online-only placeholder, on-demand download, available-offline pinning, and last-complete-copy protection verified across all five platforms.
 - Independent security review of the crypto design (even informal).

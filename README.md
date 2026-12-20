@@ -1,6 +1,6 @@
 # open-storage
 
-Encrypted, distributed storage for the masses: your devices, kept in sync, with zero-knowledge encryption, an optional barter-based storage sharing network, managed storage services from independent providers, and easy file/folder sharing.
+Encrypted, distributed storage for the masses: your devices, kept in sync, with zero-knowledge encryption, selective sync, an optional barter-based storage sharing network, managed storage services from independent providers, and easy file/folder sharing.
 
 ## Status
 
@@ -34,6 +34,7 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0009: crypto-agility as a format and process requirement
 - ADR-0010: recovery phrase as root of trust; QR enrollment without raw root keys
 - ADR-0011: service providers may operate storage for subscribers; official app remains the client
+- ADR-0012: selective sync with on-demand files and a complete-copy invariant
 
 ## Feasibility spikes
 

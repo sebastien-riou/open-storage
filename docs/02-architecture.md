@@ -33,6 +33,18 @@ Roles the home node plays:
 - **Durability anchor**: the always-on replica of the vault; data placed there meets the "one online device" requirement even if all laptops are closed for a week.
 - **LAN hub**: when phones and laptops are home, they sync against the box at LAN speed, avoiding mobile data and cloud round-trips.
 - **Future storage-sharing provider**: an always-on node is the highest-quality contributor to the barter network (v2).
+- **Preferred primary full copy** when selective sync is enabled (ADR-0012).
+
+The home node runs the same chunked store, placement, and transport layers, minus the GUI. It is just a peer with better availability, not a special server: it holds no keys that other devices do not hold, and it must not become a single point of failure for confidentiality.
+
+## Selective sync and chunk presence
+
+The chunk store supports both local chunks and remote chunk references. A manifest entry can therefore represent either materialized content or an online-only placeholder.
+
+- Per-device states are available offline and online-only (ADR-0012).
+- The complete-copy invariant requires at least one complete copy in the user's own storage, on a device or home node.
+- On-demand download fetches missing chunks through the same verified protocol as normal sync.
+- Eviction applies only to online-only cached chunks, never to pinned available-offline content, and never to the last complete copy.
 
 ## Layered view
 
@@ -52,12 +64,10 @@ Roles the home node plays:
 +--------------------------------------------------+
 ```
 
-The home node runs the same chunked store, placement, and transport layers, minus the GUI. It is just a peer with better availability, not a special server: it holds no keys that other devices do not hold, and it must not become a single point of failure for confidentiality.
-
 ## Core concepts
 
-- **Chunked store**: files are split into fixed-size (or content-defined) chunks, e.g. 1-64 MB, encrypted individually, addressed by the hash of their ciphertext. Enables parallel transfer, incremental sync, and per-chunk integrity challenges.
-- **Manifest**: an encrypted file listing, mapping a folder view to chunk references. Manifests are themselves chunks.
+- **Chunked store**: files are split into fixed-size (or content-defined) chunks, e.g. 1-64 MB, encrypted individually, addressed by the hash of their ciphertext. Enables parallel transfer, incremental sync, selective sync, and per-chunk integrity challenges.
+- **Manifest**: an encrypted file listing, mapping a folder view to chunk references. Manifests are themselves chunks and synchronize even for online-only files.
 - **Placement**: where each chunk lives (own devices + N peer shards), maintained by a placement/repair component that reacts to availability.
 - **Repair loop**: monitors chunk availability (via challenges and heartbeat); re-uploads lost or under-replicated chunks to new peers.
 
@@ -73,3 +83,4 @@ The home node runs the same chunked store, placement, and transport layers, minu
 - Content-defined chunking (dedup-friendly) vs fixed-size (simpler)? Note: cross-user dedup conflicts with privacy (confirming-attack); default should be NO cross-user dedup.
 - Sync engine: full CRDT, or last-writer-wins with version history per file?
 - Minimum hardware floor for the home node agent (RAM budget, disk type, ARM builds).
+- Automatic eviction policy for online-only cached chunks.
