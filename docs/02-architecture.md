@@ -41,7 +41,7 @@ Roles the home node plays:
 - **Future storage-sharing provider**: an always-on node is the highest-quality contributor to the barter network (v2).
 - **Preferred primary full copy** when selective sync is enabled (ADR-0012).
 
-The home node runs the same chunked store, placement, and transport layers, minus the GUI. It is just a peer with better availability, not a special server: it holds no keys that other devices do not have, and it must not become a single point of failure for confidentiality.
+The home node runs the same chunked store, placement, and transport layers, minus the GUI. It is just a peer with better availability, not a special server: it holds no keys that other devices do not hold, and it must not become a single point of failure for confidentiality.
 
 ## Selective sync and chunk presence
 
