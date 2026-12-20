@@ -47,6 +47,10 @@ These are planning assumptions, not measurements or guarantees. Vault size and p
 
 See [spike S5](../spikes/S5/README.md). The planning model validates against analytical and Monte Carlo checks. Under the provisional 0.1% annual vault-loss target, ADR-0018 sets the default to 4 remote replicas plus the user's complete copy. This covers all modeled 7-day-repair reference scenarios. The large scenario with 30-day repair requires 5 remote replicas; users can request higher replication or explicitly accept a weaker policy. This remains a scenario-based planning result, not a durability guarantee.
 
+## Spike S9 result: correlated domains
+
+See [spike S9](../spikes/S9/README.md). Under the planning assumption that domain annual failure probability equals the S5 peer failure probability, distinct-domain placement reproduces the S5 independent-peer results. Paired-domain placement can invalidate the total-5 default at 7-day repair for the 1 TB and 10 TB reference scenarios, and fully colocated replicas lose the chunk on the first domain failure. Vault loss still assumes chunk independence, so these estimates can be optimistic. ADR-0018 is unchanged; strict placement under ADR-0022 or explicit user acceptance of a weaker policy remains required.
+
 ## Open questions
 
 - Final numerical durability target for each reference scenario; the 0.1% target used by S5 is still provisional.

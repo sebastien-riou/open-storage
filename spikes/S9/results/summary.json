@@ -1,0 +1,84 @@
+{
+  "model": "Domain-level CTMC. A state stores active replica counts per domain; domain failure removes all replicas in that domain; each repair adds a new singleton domain.",
+  "assumptions": {
+    "chunk_size_mib": 4.0,
+    "vault_sizes_gb_decimal": [
+      100,
+      1000,
+      10000
+    ],
+    "domain_failure_annual": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "repair_mean_days": [
+      1,
+      7,
+      30
+    ],
+    "total_replicas": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "placement_modes": [
+      "distinct_domains",
+      "paired_domains",
+      "colocated"
+    ],
+    "target_annual_vault_loss": 0.001,
+    "domain_failure_rate_assumption": "Domain annual failure probability is set equal to the S5 peer annual failure probability for each paired scenario.",
+    "repair_placement": "Each repaired replica is placed in a new healthy singleton domain."
+  },
+  "limitations": [
+    "Vault loss still assumes chunk independence and can underestimate correlated loss across chunks.",
+    "Domain failure rates are planning assumptions, not measurements.",
+    "Repair always creates a new healthy singleton domain; real repair capacity and domain availability may differ.",
+    "Exponential repair times; fixed repair delays may differ."
+  ],
+  "validation": {
+    "distinct_domains_matches_S5_max_absolute_difference": 6.505213034913027e-19,
+    "no_repair_analytical_limit_max_absolute_difference": 2.306975790955512e-12,
+    "monte_carlo": [
+      {
+        "initial_grouping": "2-1",
+        "total_replicas": 3,
+        "domain_failure_annual": 0.5,
+        "repair_mean_days": 30,
+        "ctmc_probability": 0.03916198053384095,
+        "monte_carlo_probability": 0.0406,
+        "monte_carlo_standard_error": 0.0013955579529349542,
+        "monte_carlo_losses": 812,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 0.0014380194661590476
+      },
+      {
+        "initial_grouping": "2-2",
+        "total_replicas": 4,
+        "domain_failure_annual": 0.5,
+        "repair_mean_days": 365,
+        "ctmc_probability": 0.16406319064932556,
+        "monte_carlo_probability": 0.164,
+        "monte_carlo_standard_error": 0.002618243686137713,
+        "monte_carlo_losses": 3280,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 6.319064932555629e-05
+      },
+      {
+        "initial_grouping": "4",
+        "total_replicas": 4,
+        "domain_failure_annual": 0.5,
+        "repair_mean_days": 30,
+        "ctmc_probability": 0.5,
+        "monte_carlo_probability": 0.4998,
+        "monte_carlo_standard_error": 0.003535533623090014,
+        "monte_carlo_losses": 9996,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 0.00019999999999997797
+      }
+    ]
+  }
+}

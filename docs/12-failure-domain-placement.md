@@ -6,6 +6,8 @@ Status: draft. Implements ADR-0022. Logical schema only; wire encoding is deferr
 
 ADR-0022 requires distinct failure domains for replicas when strict placement is requested. This document defines the logical fields for peer advertisements, placement requests, and placement records. It does not change chunk format v1 (ADR-0015) or the signed vault manifest.
 
+See [spike S9](../spikes/S9/README.md) for correlated-failure durability results.
+
 ## Peer failure-domain advertisement
 
 Each storage peer advertises a versioned, signed record. User-owned devices use the same fields locally without a directory record.
