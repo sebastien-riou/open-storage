@@ -38,6 +38,7 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0013: discovery-only directory servers with signed pseudonymous identity records and a stable user identity key
 - ADR-0014: default and negotiable replication and integrity-checking policy
 - ADR-0015: fixed-size chunks and versioned chunk store format
+- ADR-0016: AES-256-GCM as the default chunk encryption suite, superseding the ADR-0015 default-suite clause
 
 ## Feasibility spikes
 

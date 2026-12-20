@@ -68,6 +68,7 @@ The chunk store supports both local chunks and remote chunk references. A manife
 ## Core concepts
 
 - **Chunked store**: files are split into fixed-size 4 MiB plaintext chunks, provisional under ADR-0015. Each chunk has a random content key wrapped under its container key. Chunk blobs carry format and algorithm identifiers, nonce, ciphertext, and AEAD tag.
+- **Default chunk encryption**: AES-256-GCM with 256-bit keys (ADR-0016). XChaCha20-Poly1305 remains an alternative suite identifier.
 - **Chunk ID**: SHA-256 of the ciphertext. Container key rotation does not change chunk IDs.
 - **Manifest**: an encrypted file listing, mapping a folder view to chunk references and wrapped content keys. Manifests are themselves chunks and synchronize even for online-only files.
 - **Placement**: where each chunk lives (own devices + N peer shards), maintained by a placement/repair component that reacts to availability.
@@ -83,7 +84,7 @@ The chunk store supports both local chunks and remote chunk references. A manife
 ## Open questions
 
 - Chunk size validation and possible content-defined chunking fallback (ADR-0015, spike S3).
-- Sync engine: full CRDT, or last-writer-wins with version history per file? ADR-0016 pending.
-- Minimum hardware floor for the home node agent (RAM budget, disk type, ARM builds).
+- Sync engine: full CRDT, or last-writer-wins with version history per file? Conflict-resolution ADR pending.
+- Minimum hardware floor for the home node agent (RAM budget, database type, ARM builds).
 - Automatic eviction policy for online-only cached chunks.
 - Challenge shard grouping and unit (docs/06).

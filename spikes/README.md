@@ -7,7 +7,7 @@ Throwaway experiments to answer design questions. Spike code is never promoted t
 | # | Question | Affects |
 |---|---|---|
 | S1 | Can we get reliable background sync on iOS/Android within OS limits? | docs/04 |
-| S2 | Which crypto library covers hybrid PQC (ML-KEM/ML-DSA) and XChaCha20-Poly1305 on all five platforms AND low-footprint Linux/ARM for the home node? (liboqs, PQClean bindings, RustCrypto, Go crypto/mlkem; libsodium is insufficient alone) | docs/03, ADR-0008, ADR-0015, ADR-0005 |
+| S2 | Which crypto library covers hybrid PQC (ML-KEM/ML-DSA) and AES-256-GCM, with XChaCha20-Poly1305 as alternative, on all five platforms AND low-footprint Linux/ARM for the home node? (liboqs, PQClean bindings, RustCrypto, Go crypto/mlkem; libsodium is insufficient alone) | docs/03, ADR-0008, ADR-0015, ADR-0016, ADR-0005 |
 | S3 | Fixed 4 MiB chunk benchmark vs content-defined alternative: throughput, manifest overhead, insertion behavior, and on-demand latency | ADR-0015, docs/02 |
 | S4 | NAT traversal success rate hole-punching vs relay dependency | docs/02, 05 |
 | S5 | PDP scheme overhead: MAC-based spot checks vs Merkle-only, cost per GB verified; tune ADR-0014 defaults | docs/06, ADR-0014 |
