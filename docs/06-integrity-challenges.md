@@ -19,7 +19,7 @@ Detect, quickly and cheaply, that a remote provider is no longer (or never was) 
 - Users can request higher replication factor and shorter check interval. The app shows the effective policy and resource cost.
 - A storage node may advertise a minimum accepted check interval, which is the maximum checking frequency it accepts.
 - Placement requests carry the requested replication factor and check interval. A node accepts, negotiates, or refuses. The app must not silently downgrade; the user must explicitly accept a weaker policy or choose another peer.
-- Placement requests also carry the failure-domain policy and excluded domain IDs from ADR-0022 and docs/12. Strict placement requires disjoint domain sets; unknown metadata does not satisfy it.
+- Placement requests also carry the failure-domain policy and excluded domain IDs from ADR-0022 and docs/12. Strict placement requires disjoint domain sets and independent attestation for external peers (ADR-0023); unknown or conflicting metadata does not satisfy it.
 - Policy changes apply to new placements and trigger upgrade or repair of existing placements where possible.
 - Liveness heartbeats are separate from integrity checks and may be more frequent.
 

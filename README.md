@@ -21,6 +21,7 @@ Encrypted, distributed storage for the masses: your devices, kept in sync, with 
 - [Service providers](docs/10-service-providers.md)
 - [Durability model](docs/11-durability-model.md)
 - [Failure-domain placement](docs/12-failure-domain-placement.md)
+- [Failure-domain wire format](docs/13-failure-domain-wire-format.md)
 
 ## Architecture Decision Records
 
@@ -45,6 +46,7 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0018: default remote replication factor 4, plus the user's complete copy
 - ADR-0021: ancestry-based conflict resolution with deterministic tie-breakers
 - ADR-0022: failure-domain-aware replica placement
+- ADR-0023: registry-issued failure-domain IDs and independent attestation for strict external placement
 
 ## Feasibility spikes
 
