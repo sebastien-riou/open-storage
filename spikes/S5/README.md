@@ -1,6 +1,6 @@
 # Spike S5: durability and integrity-check overhead
 
-Status: completed feasibility study. This is a planning model, not a durability guarantee. ADR-0014 is unchanged pending review.
+Status: completed feasibility study. This is a planning model, not a durability guarantee. ADR-0018 sets the default remote replication factor to 4; the checking and shard parameters remain provisional.
 
 ## Questions
 
@@ -43,7 +43,7 @@ Paired scenarios from docs/11. Total-4 loss means three remote replicas plus the
 
 Full-grid finding: total 5 replicas, meaning remote 4 plus the user's complete copy, is the smallest single choice covering all 7-day-repair scenarios. At 30-day repair, 10 TB at 10% peer failure requires total 6, meaning remote 5 plus the own copy.
 
-Planning recommendation: if the 0.1% target is adopted, consider remote replication factor 4 as the general default, with user override to 5 for large, high-churn, or slow-repair scenarios. Remote 3 is sufficient only for smaller, lower-churn, or fast-repair cases. This requires a follow-up ADR; ADR-0014 remains unchanged.
+Decision: [ADR-0018](../../adr/0018-default-remote-replication-factor-4.md) accepts remote replication factor 4 as the general default, plus the user's complete copy, with user override to 5 for large, high-churn, or slow-repair scenarios. Remote 3 is sufficient only for smaller, lower-churn, or fast-repair cases. The 0.1% target remains provisional, and the challenge and shard parameters below remain planning recommendations.
 
 ## Integrity-check overhead
 
@@ -67,3 +67,4 @@ Planning recommendation: use 64 KiB spot-check blocks for bandwidth efficiency p
 ## Reproduce
 
 Run analysis.py with Python, NumPy, SciPy, and pandas. The script writes the CSV and JSON results beside itself.
+

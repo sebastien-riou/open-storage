@@ -37,11 +37,13 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0011: service providers may operate storage for subscribers; official app remains the client
 - ADR-0012: selective sync with on-demand files and a complete-copy invariant
 - ADR-0013: discovery-only directory servers with signed pseudonymous identity records and a stable user identity key
-- ADR-0014: default and negotiable replication and integrity-checking policy
+- ADR-0014: negotiable replication and integrity-checking policy
 - ADR-0015: fixed-size chunks and versioned chunk store format
 - ADR-0016: AES-256-GCM as the default chunk encryption suite
 - ADR-0017: versioned last-writer-wins with hybrid logical timestamps and preserved conflict copies
+- ADR-0018: default remote replication factor 4, plus the user's complete copy
 
 ## Feasibility spikes
 
 See [spikes/](spikes/README.md).
+

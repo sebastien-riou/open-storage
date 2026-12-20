@@ -18,7 +18,7 @@ Discovery uses independent directory servers listed on the official website (ADR
 
 ## Placement policy negotiation
 
-The app uses the default replication and checking profile from ADR-0014: provisionally 3 replicas and randomized 7-day checks per remote shard. Users can request higher replication and shorter checking intervals.
+The app uses the default replication and checking profile from ADR-0014 as amended by ADR-0018: 4 remote replicas plus at least one complete user-owned copy, and randomized 7-day checks per remote shard. The checking interval remains provisional. Users can request higher replication, including 5, and shorter checking intervals.
 
 Providers advertise capacity, uptime class, network type, and checking limits, including the minimum accepted check interval. Placement requests carry the requested policy. A provider accepts, negotiates, or refuses. The app must not silently downgrade; the user must explicitly accept a weaker policy or choose another peer.
 
@@ -52,3 +52,4 @@ Providers go offline permanently. The repair loop (see 06) re-places shards. Dur
 - Directory query privacy and anonymous access (ADR-0013).
 - How higher replication and checking frequencies affect barter accounting.
 - What metadata does discovery reveal, and to whom?
+

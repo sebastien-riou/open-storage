@@ -1,6 +1,6 @@
 # 06 - Integrity challenges (remote storage verification)
 
-Status: draft. Placement and checking policy is defined in ADR-0014.
+Status: draft. Placement and checking policy is defined in ADR-0014, with the replication default updated by ADR-0018.
 
 ## Goal
 
@@ -13,9 +13,9 @@ Detect, quickly and cheaply, that a remote provider is no longer (or never was) 
 3. Challenges must be bandwidth-asymmetric: verify 100 GB with kilobytes of traffic.
 4. Failure scoring over time, not single-shot judgment.
 
-## Placement and checking policy (ADR-0014)
+## Placement and checking policy (ADR-0014 and ADR-0018)
 
-- Default profile: replication factor 3 and a randomized 7-day check interval per remote shard, with jitter. These values are provisional planning defaults, not protocol constants.
+- Default profile: 4 remote replicas plus at least one complete user-owned copy (ADR-0012), and a randomized 7-day check interval per remote shard, with jitter. ADR-0018 sets the replication default; the checking interval and shard/challenge units remain provisional planning defaults, not protocol constants.
 - Users can request higher replication factor and shorter check interval. The app shows the effective policy and resource cost.
 - A storage node may advertise a minimum accepted check interval, which is the maximum checking frequency it accepts.
 - Placement requests carry the requested replication factor and check interval. A node accepts, negotiates, or refuses. The app must not silently downgrade; the user must explicitly accept a weaker policy or choose another peer.
@@ -37,10 +37,11 @@ Detect, quickly and cheaply, that a remote provider is no longer (or never was) 
 
 ## Open questions
 
-- Exact default replication factor and check interval after the durability target and spike S5.
+- Exact check interval and whether the provisional 7-day default remains appropriate.
 - Exact challenge unit: shard, chunk group, or provider, and how defaults scale with vault size.
 - Exact scheme: MAC-based PDP vs Merkle-only vs full PoR. Trade-off: cryptographic strength vs complexity vs overhead. Spike needed.
 - Node limit granularity: per shard, per provider, or per client, and how limits are advertised.
 - Interaction with erasure coding and user-requested replication factor.
 - Challenge frequency vs battery/network cost on owner side, especially when the owner is a phone.
 - Behavior of a malicious provider proxying challenges to another honest provider that holds a copy. Partially mitigated by short deadlines and erasure coding.
+
