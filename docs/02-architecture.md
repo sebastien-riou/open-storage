@@ -85,6 +85,6 @@ The chunk store supports both local chunks and remote chunk references. A manife
 
 - Chunk size validation and possible content-defined chunking fallback (ADR-0015, spike S3).
 - Sync engine: full CRDT, or last-writer-wins with version history per file? Conflict-resolution ADR pending.
-- Minimum hardware floor for the home node agent (RAM budget, database type, ARM builds).
+- Minimum hardware floor for the home node agent (RAM budget, disk type, ARM builds).
 - Automatic eviction policy for online-only cached chunks.
 - Challenge shard grouping and unit (docs/06).

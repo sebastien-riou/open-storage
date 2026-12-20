@@ -33,7 +33,7 @@ At least one complete copy must exist in the user's own storage, on a device or 
 - **Creating or editing**: requires local chunks. An online-only file must be downloaded first; if it cannot be downloaded, editing is blocked.
 - **Eviction**: only online-only cached chunks may be evicted for disk pressure or a manual free-up-space action. Available offline content is never automatically evicted, and the last complete copy is protected.
 
-## Conflict resolution (ADR-0016 pending)
+## Conflict resolution (ADR pending)
 
 Options:
 
@@ -61,4 +61,4 @@ Lean towards option 1 for v1 with robust version history; revisit per-file-type 
 - Default selective-sync UI: per folder, per file, or both.
 - Automatic eviction thresholds and whether users can disable them.
 - Whether the home node should be the preferred primary full-copy device when present.
-- Conflict resolution decision in ADR-0016.
+- Conflict resolution decision in the pending ADR.
