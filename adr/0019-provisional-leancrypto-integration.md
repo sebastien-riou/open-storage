@@ -17,5 +17,6 @@ This is not a production adoption decision. The ADR-0009 abstraction must hide i
 ## Consequences
 
 - S2 starts with a minimal LeanCrypto integration harness instead of further candidate ranking.
-- Exact ADR-0008 hybrid constructions, XChaCha20-Poly1305, mobile packaging, license scope, FIPS/ACVP scope, and footprint remain verification items.
+- Exact ADR-0008 hybrid constructions, mobile packaging, license scope, FIPS/ACVP scope, and footprint remain verification items.
+- Source review found that LeanCrypto's ChaCha20-Poly1305 API accepts only 8- or 12-byte nonces; XChaCha20-Poly1305 with a 24-byte nonce is not covered by the reviewed implementation. The ADR-0016 alternative therefore remains a gap for this backend and may require a second implementation behind ADR-0009.
 - Production adoption still requires the S2 acceptance criteria and an independent audit before v1 GA. A later production choice that changes the implementation requires a new ADR that supersedes this one.
