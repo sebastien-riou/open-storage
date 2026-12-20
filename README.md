@@ -19,6 +19,7 @@ Encrypted, distributed storage for the masses: your devices, kept in sync, with 
 - [Non-goals](docs/08-non-goals.md)
 - [Sharing files and folders](docs/09-sharing.md)
 - [Service providers](docs/10-service-providers.md)
+- [Durability model](docs/11-durability-model.md)
 
 ## Architecture Decision Records
 
