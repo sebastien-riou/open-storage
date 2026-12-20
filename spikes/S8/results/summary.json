@@ -1,0 +1,77 @@
+{
+  "limitations": [
+    "This is a throwaway planning model, not production sync code or a network/device test.",
+    "The simplified HLC tuple rules are not a complete HLC implementation and do not measure clock behavior.",
+    "Randomized permutation checks recompute merges over complete supplied DAGs; the post-conflict case supplies prior state explicitly. Neither proves incremental network synchronization, message delivery, or crash recovery.",
+    "Folder merging uses stable child IDs and atomic metadata versions; it does not implement a full filesystem namespace or per-field CRDT.",
+    "Online-only cache behavior is modeled with explicit local-chunk flags; no placeholder download or eviction was executed.",
+    "Conflict-copy retention is checked for repeated merges, not vault-policy retention duration or storage reclamation.",
+    "No cryptographic signatures, encryption, manifests, or real device clocks were validated."
+  ],
+  "model": {
+    "description": "Deterministic parent-linked version DAG with simplified HLC tuples, same-parent ADR merge mode, and a separate ancestry-based reference extension.",
+    "hlc": "Lexicographic (physical, logical), then device ID; version ID is only a final safety tie-breaker for duplicate HLC/device events.",
+    "merge_scope": "Complete supplied DAGs, explicit prior-state retention checks, and recursive folder metadata/content models, not an end-to-end incremental network sync implementation.",
+    "signatures": "Deterministic placeholders for attribution only; no cryptographic signature validation."
+  },
+  "parameters": {
+    "dag_reference_property_trials": 100,
+    "folder_permutations": 24,
+    "permutations_per_property_trial": 13,
+    "seed": 20261220,
+    "strict_same_parent_property_trials": 100
+  },
+  "spec_review_items": [
+    {
+      "adr_impact": "ADR-0017 unchanged; clarification required before implementation.",
+      "evidence": "different_parent_dag_concurrency_review: strict mode unresolved for heads dag-a2 and dag-b1; ancestry reference selects dag-a2 and preserves dag-b1.",
+      "finding": "ADR-0017 defines concurrent versions as versions with the same immediate parent, but DAG branches can be concurrent by ancestry with different immediate parents.",
+      "id": "S8-F1",
+      "recommended_action": "Clarify whether concurrency means DAG ancestry (neither version is an ancestor of the other), not only the same immediate parent. Use a superseding ADR and align docs/04 if the decision changes.",
+      "severity": "high",
+      "status": "review"
+    },
+    {
+      "adr_impact": "ADR-0017 unchanged; clarification required before implementation.",
+      "evidence": "sequential_delete_then_edit_review: the only DAG head is the later edit; sequential application selects it, while a deletion-dominant reading could keep the file deleted.",
+      "finding": "Sequential delete-then-edit resurrection semantics are unspecified.",
+      "id": "S8-F2",
+      "recommended_action": "Define whether a later sequential edit resurrects a deleted file, how explicit recreation differs, and when a conflict copy is required.",
+      "severity": "high",
+      "status": "review"
+    },
+    {
+      "adr_impact": "No automatic ADR change; document the limitation and review the clock-handling wording.",
+      "evidence": "clock_skew_concurrent selects skew-high at physical 900 versus skew-low at 100; reversing those physical inputs reverses the winner while arrival permutations remain convergent.",
+      "finding": "Deterministic convergence does not make a concurrent winner independent of physical clock skew.",
+      "id": "S8-F3",
+      "recommended_action": "Document that HLC provides deterministic ordering and causal advancement, not accurate wall-clock recency; define clock-skew expectations or revise the ordering rule through review.",
+      "severity": "medium",
+      "status": "review"
+    },
+    {
+      "adr_impact": "ADR-0017 unchanged; model assumption must not be promoted silently.",
+      "evidence": "The reference model uses version ID only as a final safety tie-breaker after HLC and device ID; this is an explicit model assumption, not an ADR rule.",
+      "finding": "ADR-0017 does not specify a final tie-breaker when both HLC and device ID are identical but content differs.",
+      "id": "S8-F4",
+      "recommended_action": "Require unique HLC/device events or specify a final deterministic tie-breaker and its version-format implications.",
+      "severity": "medium",
+      "status": "review"
+    }
+  ],
+  "spike": "S8",
+  "status": "completed throwaway reference model; ADR-0017 unchanged; specification review items remain",
+  "validation": {
+    "all_executable_checks_pass": true,
+    "failed_property_trials": [],
+    "failed_validation_checks": [],
+    "intentional_review_scenarios": [
+      "sequential_delete_then_edit_review",
+      "different_parent_dag_concurrency_review",
+      "different_parent_dag_reference_extension"
+    ],
+    "property_trial_count": 200,
+    "scenario_count": 16,
+    "validation_check_count": 22
+  }
+}

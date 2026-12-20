@@ -1,0 +1,5 @@
+path,kind,main_version,main_name_or_manifest,conflict_copies
+root,folder,folder-root-edit,docs,folder-root-rename;folder-sub-a;nested-file-a;report-a
+root/report,file,report-b,manifest-report-b,report-a
+root/sub,folder,folder-sub-b,nested-b,folder-sub-a;nested-file-a
+root/sub/nested-file,file,nested-file-b,manifest-nested-b,nested-file-a

@@ -1,0 +1,3 @@
+case,expected,actual,status,details
+causal_receive_with_physical_skew,child > parent and receiver update > child,"parent=HLC(physical=1000, logical=1); child=HLC(physical=5000, logical=3); receiver=HLC(physical=5000, logical=4)",pass,Simplified tuple rules only; not a production HLC implementation.
+sequential_delete_then_edit,ADR-specified outcome,sequential reference selects resurrection-edit,review,No pass/fail claim; resurrection semantics are unspecified.

@@ -13,5 +13,4 @@ Throwaway experiments to answer design questions. Spike code is never promoted t
 | S5 | Completed: durability model and integrity-check overhead. See [S5](S5/README.md). ADR-0018 sets the default remote replication factor to 4; challenge and shard parameters remain planning guidance. | docs/06, ADR-0014, ADR-0018, docs/11 |
 | S6 | In progress: local idle and chunk I/O harness baseline completed; ADR-0020 sets the Raspberry Pi 3 Model B planning minimum, while actual agent, Freebox, and Raspberry Pi validation remain pending. See [S6](S6/README.md). | ADR-0005, ADR-0020, docs/02 |
 | S7 | Hybrid PQC performance and size impact: ML-KEM-768 handshake latency on phone/box hardware; ML-DSA-65 manifest bloat on a 10k-file folder; recovery-phrase derivation time for the hybrid key tree | ADR-0008, docs/03 |
-| S8 | Conflict-resolution validation: hybrid logical clock skew, concurrent edits, delete/edit cases, folder conflicts, and online-only cached versions | ADR-0017, docs/04 |
-
+| S8 | Completed limited throwaway model: 13 scenario rows passed, 3 are intentional review cases, and 200 randomized trials passed. See [S8](S8/README.md). ADR-0017 is unchanged; four specification review items remain. | ADR-0017, docs/04 |
