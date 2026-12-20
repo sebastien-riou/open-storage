@@ -47,9 +47,9 @@ At least one complete copy must exist in the user's own storage, on a device or 
 
 ## Mobile constraints
 
-- The official mobile app is storage-only and does not expose an editor. Mobile devices are consumers in the official UI, so continuous background sync is not required.
-- External editor apps must be able to open a file and modify it. Opening an online-only file requires materializing local chunks first. Saved external edits must be detected through the chosen integration or a foreground scan, versioned under ADR-0017, and synchronized eventually.
-- Fetch manifests on app open and download chunks on demand. Use foreground reconciliation and explicit user actions for change capture. Optional background tasks and push notifications can improve latency but are not correctness requirements. See [S1](../spikes/S1/README.md).
+- The official mobile app is storage-only and does not expose an editor, but it must expose the vault as a system-visible storage location. Android uses a SAF `DocumentsProvider`; iOS uses a File Provider extension. Visibility in the system picker or Files app does not imply that every third-party explorer supports the provider.
+- A regular explorer or external editor can open and modify files through the provider with user authorization. Reading an online-only file requires materializing local chunks first. Provider writes become versions under ADR-0017, are persisted to an outbox, and synchronize eventually.
+- The provider or extension may need to run on demand when another app requests content while the main app is backgrounded. Continuous background sync is not required. Fetch manifests on app open and download chunks on demand; optional background tasks and push notifications are not correctness requirements. See [S1](../spikes/S1/README.md).
 - Sync must be correct even if a device only comes online once a week. Convergence matters more than speed.
 - On-demand downloads must respect app background limits and metered-network policies.
 
@@ -65,4 +65,5 @@ At least one complete copy must exist in the user's own storage, on a device or 
 - Automatic eviction thresholds and whether users can disable them.
 - Whether the home node should be the preferred primary full-copy device when present.
 - Version and conflict-copy retention policy.
-- External-editor file-access and change-detection mechanisms on iOS and Android.
+- Mobile provider choice and minimum OS versions: Android `DocumentsProvider` and the iOS File Provider extension type.
+- Third-party explorer and editor compatibility with each mobile provider.
