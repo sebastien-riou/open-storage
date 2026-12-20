@@ -36,6 +36,7 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0011: service providers may operate storage for subscribers; official app remains the client
 - ADR-0012: selective sync with on-demand files and a complete-copy invariant
 - ADR-0013: discovery-only directory servers with signed pseudonymous identity records and a stable user identity key
+- ADR-0014: default and negotiable replication and integrity-checking policy
 
 ## Feasibility spikes
 

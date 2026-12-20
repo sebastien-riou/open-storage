@@ -19,6 +19,7 @@ Status: draft
 
 - Identity share, read-only (ADR-0007, docs/09): wrap folder key to the stable user identity public key, signed invitations, P2P pull, revocation by rotation.
 - Directory-based discovery (ADR-0013): independent directory servers listed on the official website, signed pseudonymous identity records, custom and multiple directories, no project-run directory requirement.
+- Placement and checking policy (ADR-0014): default replication and checking profile, user overrides, node limits, and negotiation without silent downgrade.
 
 Explicitly NOT in MVP: live app-to-app sharing, read-write shared folders, public links, erasure coding across external peers, reputation, challenge protocol against external peers, native apps embedded in operator box firmware (Livebox, SFR, Bouygues: closed platforms). The bookkeeping and placement layers are interfaces with local-only implementations (own devices as peers).
 

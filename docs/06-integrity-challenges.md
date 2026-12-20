@@ -1,6 +1,6 @@
 # 06 - Integrity challenges (remote storage verification)
 
-Status: draft
+Status: draft. Placement and checking policy is defined in ADR-0014.
 
 ## Goal
 
@@ -13,21 +13,34 @@ Detect, quickly and cheaply, that a remote provider is no longer (or never was) 
 3. Challenges must be bandwidth-asymmetric: verify 100 GB with kilobytes of traffic.
 4. Failure scoring over time, not single-shot judgment.
 
+## Placement and checking policy (ADR-0014)
+
+- Default profile: replication factor 3 and a randomized 7-day check interval per remote shard, with jitter. These values are provisional planning defaults, not protocol constants.
+- Users can request higher replication factor and shorter check interval. The app shows the effective policy and resource cost.
+- A storage node may advertise a minimum accepted check interval, which is the maximum checking frequency it accepts.
+- Placement requests carry the requested replication factor and check interval. A node accepts, negotiates, or refuses. The app must not silently downgrade; the user must explicitly accept a weaker policy or choose another peer.
+- Policy changes apply to new placements and trigger upgrade or repair of existing placements where possible.
+- Liveness heartbeats are separate from integrity checks and may be more frequent.
+
 ## Sketch (proof-of-data-possession style)
 
 - For each shard, the owner stores per-chunk integrity metadata: a Merkle tree over the ciphertext chunks plus per-block MACs keyed with a secret the owner holds.
-- Periodically (randomized interval), the owner sends a challenge: "prove you hold block i of shard s": respond with block i (small, e.g. 4-64 KB) plus the Merkle proof.
-- Short response deadline (e.g. 60-120 s) makes fetch-on-demand impractical, especially if shards are erasure-coded across peers so no single fetch source exists.
+- Periodically, with randomized timing and jitter, the owner sends a challenge: prove you hold block i of shard s. Respond with block i, small, e.g. 4-64 KB, plus the Merkle proof.
+- Short response deadline, e.g. 60-120 s, makes fetch-on-demand impractical, especially if shards are erasure-coded across peers so no single fetch source exists.
 - Randomize challenge timing and block index. Never predictable.
 
 ## Scoring and action
 
 - Sliding-window pass rate per provider.
 - Below threshold: stop sending new shards, start eviction and re-replication.
-- Challenges double as liveness checks feeding the placement/repair loop.
+- Challenges double as liveness checks feeding the placement/repair loop, although heartbeats provide faster availability detection.
 
 ## Open questions
 
-- Exact scheme: MAC-based PDP vs Merkle-only vs full PoR (Sentinel/HAIL style). Trade-off: cryptographic strength vs complexity vs overhead. Spike needed.
-- Challenge frequency vs battery/network cost on owner side (owner may be a phone).
+- Exact default replication factor and check interval after the durability target and spike S5.
+- Exact challenge unit: shard, chunk group, or provider, and how defaults scale with vault size.
+- Exact scheme: MAC-based PDP vs Merkle-only vs full PoR. Trade-off: cryptographic strength vs complexity vs overhead. Spike needed.
+- Node limit granularity: per shard, per provider, or per client, and how limits are advertised.
+- Interaction with erasure coding and user-requested replication factor.
+- Challenge frequency vs battery/network cost on owner side, especially when the owner is a phone.
 - Behavior of a malicious provider proxying challenges to another honest provider that holds a copy. Partially mitigated by short deadlines and erasure coding.
