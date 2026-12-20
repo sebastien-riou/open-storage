@@ -22,6 +22,7 @@ From ADR-0008, ADR-0009, ADR-0015, ADR-0016, and ADR-0005:
 No single candidate has been proven to satisfy every requirement.
 
 - AWS-LC is a strong integrated candidate: it supports ML-KEM and ML-DSA and has FIPS validation history. Mobile packaging, license scope, and the exact hybrid constructions still need tests.
+- LeanCrypto is worth shortlisting: build options cover the required PQC and classical primitives, including Kyber-X25519 and Dilithium-ED25519, plus AES-GCM and ChaCha20-Poly1305. It also documents broad desktop and embedded targets plus ACVP testing; exact hybrid interoperability, XChaCha20-Poly1305, mobile packaging, FIPS scope, and mixed license notices still need verification.
 - PQCodePackage mlkem-native and mldsa-native are strong high-assurance C90 primitive candidates with formal verification efforts and ACVP/Wycheproof testing. They still need classical and symmetric composition plus mobile packaging.
 - libsodium 1.0.22 adds X-Wing, a hybrid X25519 + ML-KEM-768 KEM. It covers classical and symmetric primitives, but its roadmap still lists ML-DSA as in progress, so it cannot provide the current ML-DSA-65 signature requirement alone.
 - OpenSSL 3.5+ provides ML-KEM and ML-DSA in its default and FIPS providers. It is a strong desktop/server candidate; mobile packaging remains unverified.
@@ -58,6 +59,8 @@ S2 can be marked completed when each shortlisted candidate has a documented pass
 - [PQCodePackage mldsa-native](https://github.com/pq-code-package/mldsa-native)
 - [AWS-LC PQC documentation](https://github.com/aws/aws-lc/blob/main/crypto/fipsmodule/PQREADME.md)
 - [AWS post-quantum cryptography](https://aws.amazon.com/security/post-quantum-cryptography/)
+- [LeanCrypto repository](https://github.com/smuellerDD/leancrypto), [build options](https://github.com/smuellerDD/leancrypto/blob/master/meson_options.txt), and [FIPS notes](https://github.com/smuellerDD/leancrypto/blob/master/README.fips.md)
+- [LeanCrypto license and third-party notices](https://github.com/smuellerDD/leancrypto/blob/master/LICENSE), [BSD license](https://github.com/smuellerDD/leancrypto/blob/master/LICENSE.bsd), and [GPLv2 license](https://github.com/smuellerDD/leancrypto/blob/master/LICENSE.gplv2)
 - [OpenSSL ML-KEM](https://docs.openssl.org/3.5/man7/EVP_PKEY-ML-KEM/) and [OpenSSL ML-DSA](https://docs.openssl.org/3.5/man7/EVP_PKEY-ML-DSA/)
 - [Go 1.24 ML-KEM](https://go.dev/doc/go1.24) and [Go 1.27 ML-DSA](https://go.dev/doc/go1.27)
 - [RustCrypto ml-kem](https://docs.rs/ml-kem/latest/ml_kem/) and [RustCrypto ml-dsa](https://docs.rs/ml-dsa/)
