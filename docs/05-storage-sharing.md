@@ -20,7 +20,7 @@ Discovery uses independent directory servers listed on the official website (ADR
 
 The app uses the default replication and checking profile from ADR-0014 as amended by ADR-0018: 4 remote replicas plus at least one complete user-owned copy, and randomized 7-day checks per remote shard. The checking interval remains provisional. Users can request higher replication, including 5, and shorter checking intervals.
 
-Providers advertise capacity, uptime class, network type, and checking limits, including the minimum accepted check interval. Placement requests carry the requested policy. A provider accepts, negotiates, or refuses. The app must not silently downgrade; the user must explicitly accept a weaker policy or choose another peer.
+Providers advertise capacity, uptime class, network type, signed failure-domain metadata, and checking limits, including the minimum accepted check interval. Placement requests carry the requested replication, checking, and failure-domain policy. By default, all replicas of a chunk, including the user's complete copy, are requested in distinct failure domains (ADR-0022). The placement manifest records domain IDs so repair can detect and correct collisions. A provider accepts, negotiates, or refuses. The app must not silently downgrade; the user must explicitly accept a weaker policy or choose another peer.
 
 Higher replication and checking increase provider load and may affect barter accounting or provider acceptance.
 
@@ -33,7 +33,7 @@ A new user has no capacity to trade. Resolution: the sharing tier unlocks progre
 Each pair of users tracks contribution vs consumption (bytes stored, uptime, challenge pass rate). Imbalance leads to throttling, then eviction of remote shards. The ledger is local per pair; no global ledger in v1.
 
 ### Quality asymmetry
-A 2 TB always-on desktop is worth more than a 32 GB phone. Providers advertise: capacity, uptime class, network type. Consumers choose placements by rating and requested policy. Reputation is per-pair and optionally gossip-based (later).
+A 2 TB always-on desktop is worth more than a 32 GB phone. Providers advertise: capacity, uptime class, network type, and signed failure-domain metadata. Consumers choose placements by rating and requested policy. Reputation is per-pair and optionally gossip-based (later).
 
 ### Churn and durability
 Providers go offline permanently. The repair loop (see 06) re-places shards. Durability target must be defined numerically (e.g. annual data loss probability) and drive replication factor and challenge frequency.
@@ -44,6 +44,7 @@ Providers go offline permanently. The repair loop (see 06) re-places shards. Dur
 - Fake capacity: integrity challenges with short deadlines detect storage that does not exist.
 - Collusion to fake accounting: keep accounting per-pair and verified by actual data transfers.
 - Excessive checking requests: providers may refuse or limit checking frequency under ADR-0014.
+- False failure-domain claims: signatures authenticate metadata but do not prove infrastructure independence; independent attestation remains open (ADR-0022).
 
 ## Open questions
 

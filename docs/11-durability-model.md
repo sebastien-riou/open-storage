@@ -20,7 +20,11 @@ These are inputs to the model, not design decisions.
 - Heartbeat and integrity-check intervals.
 - Repair time and repair policy.
 - Erasure coding or replication.
-- Placement independence between peers.
+- Placement independence between peers, requested as distinct failure domains under ADR-0022.
+
+## Failure-domain placement
+
+ADR-0022 requests distinct failure domains for all replicas of a chunk, including the user's complete copy. The durability model must consume the placement manifest's domain sets and model correlated failures within each domain. Signed self-declared metadata prevents accidental collisions but does not prove independence; strict durability claims need independent attestation or conservative correlation assumptions.
 
 ## Reference scenarios for spikes
 
@@ -35,7 +39,7 @@ These are planning assumptions, not measurements or guarantees. Vault size and p
 ## Method
 
 1. Convert vault size to chunk count using the provisional chunk size.
-2. Model peer churn, detection, and repair over one year.
+2. Model peer churn, detection, and repair over one year, including correlated failures within each failure domain.
 3. Output the probability of any permanent vault data loss for each scenario.
 4. Tune the ADR-0014 and ADR-0018 defaults and identify when user-requested higher replication or checking is needed.
 
@@ -47,7 +51,7 @@ See [spike S5](../spikes/S5/README.md). The planning model validates against ana
 
 - Final numerical durability target for each reference scenario; the 0.1% target used by S5 is still provisional.
 - Actual peer churn telemetry, if available. If unavailable, use conservative planning scenarios.
-- Peer correlation and provider concentration.
+- Peer correlation and provider concentration, including whether self-declared failure-domain metadata needs independent attestation (ADR-0022).
 - Heartbeat, checking, and repair-time assumptions.
 - How vault size and chunk count affect manifest and challenge overhead.
 

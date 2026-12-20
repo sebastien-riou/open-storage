@@ -1,6 +1,6 @@
 # 10 - Service providers (managed storage on behalf of subscribers)
 
-Status: draft. Depends on ADR-0011 and ADR-0013.
+Status: draft. Depends on ADR-0011, ADR-0013, and ADR-0022.
 
 ## Motivation
 
@@ -36,8 +36,9 @@ Model A is preferred: maximum interoperability, minimal custom protocol surface,
 
 ## Placement and durability policy
 
-- A vault's placement always includes the user's own devices plus at least one independent source. A single provider never becomes the sole copy of anything.
+- A vault's placement always includes the user's own devices plus at least one independent source. A single provider never becomes the sole copy of anything. Provider diversity alone does not guarantee failure-domain independence.
 - Multi-provider support: a user may enroll several providers; placement spreads across them. Switching providers is a placement change with re-replication, not a provider-performed migration.
+- Failure-domain isolation: placement requests default to distinct failure domains for all replicas, including the user's complete copy (ADR-0022). Providers advertise signed failure-domain metadata; unknown domains do not count toward strict placement, and repair re-places collisions.
 - Provider SLAs (uptime, support) are a commercial layer above the protocol; the protocol-level guarantees remain challenges, scoring, eviction, and repair (docs/06).
 
 ## Metadata note (accepted trade-off)

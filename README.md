@@ -43,6 +43,7 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0017: versioned last-writer-wins with hybrid logical timestamps and preserved conflict copies (superseded by ADR-0021)
 - ADR-0018: default remote replication factor 4, plus the user's complete copy
 - ADR-0021: ancestry-based conflict resolution with deterministic tie-breakers
+- ADR-0022: failure-domain-aware replica placement
 
 ## Feasibility spikes
 
