@@ -1,6 +1,6 @@
 # Spike S2: crypto library coverage and platform feasibility
 
-Status: in progress. Official-source review completed on 2026-12-20; platform builds, mobile packaging, and benchmarks are pending. No production library is selected yet.
+Status: in progress. LeanCrypto is the provisional integration target for the S2 harness (ADR-0019), behind the ADR-0009 crypto abstraction. Official-source review completed on 2026-12-20; platform builds, mobile packaging, license review, and benchmarks are pending. No production library is selected yet.
 
 ## Question
 
@@ -22,7 +22,7 @@ From ADR-0008, ADR-0009, ADR-0015, ADR-0016, and ADR-0005:
 No single candidate has been proven to satisfy every requirement.
 
 - AWS-LC is a strong integrated candidate: it supports ML-KEM and ML-DSA and has FIPS validation history. Mobile packaging, license scope, and the exact hybrid constructions still need tests.
-- LeanCrypto is worth shortlisting: build options cover the required PQC and classical primitives, including Kyber-X25519 and Dilithium-ED25519, plus AES-GCM and ChaCha20-Poly1305. It also documents broad desktop and embedded targets plus ACVP testing; exact hybrid interoperability, XChaCha20-Poly1305, mobile packaging, FIPS scope, and mixed license notices still need verification.
+- LeanCrypto is the provisional S2 integration target: its build options cover the required PQC and classical primitives, including Kyber-X25519 and Dilithium-ED25519, plus AES-GCM and ChaCha20-Poly1305. It also documents broad desktop and embedded targets plus ACVP testing; exact hybrid interoperability, XChaCha20-Poly1305, mobile packaging, FIPS scope, and mixed license notices still need verification. See ADR-0019.
 - PQCodePackage mlkem-native and mldsa-native are strong high-assurance C90 primitive candidates with formal verification efforts and ACVP/Wycheproof testing. They still need classical and symmetric composition plus mobile packaging.
 - libsodium 1.0.22 adds X-Wing, a hybrid X25519 + ML-KEM-768 KEM. It covers classical and symmetric primitives, but its roadmap still lists ML-DSA as in progress, so it cannot provide the current ML-DSA-65 signature requirement alone.
 - OpenSSL 3.5+ provides ML-KEM and ML-DSA in its default and FIPS providers. It is a strong desktop/server candidate; mobile packaging remains unverified.
@@ -34,22 +34,22 @@ No single candidate has been proven to satisfy every requirement.
 
 ## Candidate matrix
 
-See [candidate_matrix.csv](candidate_matrix.csv). Values marked verify require a source or build test before adoption.
+See [candidate_matrix.csv](candidate_matrix.csv). Values marked verify require a source or build test before adoption. [ADR-0019](../../adr/0019-provisional-leancrypto-integration.md) records the provisional LeanCrypto integration choice; it is not a production adoption decision.
 
 ## Test plan
 
-1. Build a minimal test harness for each shortlisted candidate on Linux x86_64 and Linux aarch64 first.
+1. Build a minimal LeanCrypto test harness on Linux x86_64 and Linux aarch64 first, behind the ADR-0009 crypto abstraction.
 2. Verify FIPS 203 and FIPS 204 known-answer tests and cross-implementation interoperability for ML-KEM-768 and ML-DSA-65.
 3. Implement the exact hybrid constructions from ADR-0008 and test negative cases: wrong context, tampered ciphertext, invalid signatures, and key-seed round trips.
 4. Test AES-256-GCM and XChaCha20-Poly1305 vectors and the nonce-uniqueness requirements from ADR-0015.
 5. Build mobile artifacts for iOS and Android; record binary size, memory, startup cost, and packaging constraints.
 6. Build Windows and macOS artifacts and test provider or API integration.
 7. Measure home-node footprint on constrained Linux/ARM. Feed detailed performance results to S7 rather than treating S2 as a benchmark.
-8. Review licenses, maintenance, audit or validation scope, and supply-chain implications before proposing an ADR.
+8. Review licenses, maintenance, audit or validation scope, and supply-chain implications before proposing a production ADR.
 
 ## Acceptance criteria
 
-S2 can be marked completed when each shortlisted candidate has a documented pass/fail result for algorithm coverage, all target platforms, license, and footprint, and a recommendation is recorded in a follow-up ADR. If no single library passes, document a per-platform combination behind the crypto abstraction required by ADR-0009.
+S2 can be marked completed when the selected integration has a documented pass/fail result for algorithm coverage, all target platforms, license, and footprint, and a production recommendation is recorded in a follow-up ADR. If no single library passes, document a per-platform combination behind the crypto abstraction required by ADR-0009.
 
 ## Sources
 
