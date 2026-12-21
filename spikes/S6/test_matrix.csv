@@ -1,6 +1,7 @@
 id,target,deployment,status,measurements,acceptance_evidence
 LOCAL-IDLE,x86_64 KVM sandbox,Python idle harness,completed baseline,"RSS, CPU ticks, I/O counters over 5 seconds","results/idle.csv; not an agent measurement"
 LOCAL-IO,x86_64 KVM sandbox with fuse.rclone,64 MiB chunk I/O harness,completed baseline,"write, fsync, read/hash, max RSS, address-space limits","results/io.csv; page-cache affected and not physical-disk validation"
+PROTOTYPE-LOCAL,x86_64 KVM sandbox,Python lifecycle prototype with 4 MiB chunk buffer,completed baseline,"startup, idle RSS/CPU, max RSS, 64 MiB chunk I/O under 512/256/128 MiB address-space limits","results/prototype.csv; not a product agent or target-hardware measurement"
 FREEBOX-DELTA,Freebox Delta,Docker or VM,not run,"actual agent idle and peak RSS, CPU, startup, disk I/O, stability under memory limit","target-device raw results required"
 FREEBOX-POP,Freebox Pop,Docker or VM,not run,"actual agent idle and peak RSS, CPU, startup, disk I/O, stability under memory limit","target-device raw results required"
 FREEBOX-ULTRA,Freebox Ultra,Docker or VM,not run,"actual agent idle and peak RSS, CPU, startup, disk I/O, stability under memory limit","target-device raw results required"
