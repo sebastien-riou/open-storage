@@ -55,12 +55,16 @@ See [spike S9](../spikes/S9/README.md). Under the planning assumption that domai
 
 See [spike S10](../spikes/S10/README.md). In a no-repair model where each chunk randomly selects distinct domains, shared-domain correlation concentrates chunk losses and can make the independent-chunk formula overestimate annual vault-loss probability. The effect decreases as the number of domains grows. This does not make the independent formula a guaranteed bound: repair, non-random placement, and correlated domain failures still need modeling. ADR-0018 and ADR-0022 are unchanged.
 
+## Spike S11 result: repair with cross-chunk correlation
+
+See [spike S11](../spikes/S11/README.md). In a small-vault event-driven stress model with shared initial domains and per-chunk repair domains, shared domains usually reduced annual vault loss relative to independent chunks. Twenty-six scenarios showed a decrease beyond four standard errors and none showed a significant increase. The largest decrease was 0.2303 at 30-day repair with two replicas and two shared domains. Full-size vaults, low-probability reference scenarios, repair capacity constraints, and shared repair domains remain open. ADR-0018 and ADR-0022 are unchanged.
+
 ## Open questions
 
 - Final numerical durability target for each reference scenario; the 0.1% target used by S5 is still provisional.
 - Actual peer churn telemetry, if available. If unavailable, use conservative planning scenarios.
 - Peer correlation and provider concentration, including registry operation, attestation staleness, and residual collusion risk under ADR-0023.
-- Vault-level repair and placement dynamics for cross-chunk correlated durability (S10).
+- Analytical full-size vault model for cross-chunk correlated durability with repair (S11).
 - Heartbeat, checking, and repair-time assumptions.
 - How vault size and chunk count affect manifest and challenge overhead.
 

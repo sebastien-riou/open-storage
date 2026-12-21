@@ -46,7 +46,7 @@ At 30-day repair, distinct domains reproduce the S5 result that the 10 TB at 10%
 - Strict distinct-domain placement preserves the S5 independent-peer durability model when domain and peer annual failure rates are equal. This supports ADR-0022 as the placement policy required to maintain that assumption.
 - Paired-domain placement can invalidate the total-5 default at 7-day repair for the 1 TB and 10 TB reference scenarios. Within the modeled total range of 2 through 6, those paired scenarios had no feasible option under the target.
 - Fully colocated replicas are not acceptable for durability: the first domain failure loses the chunk, and the S5 vault-loss formula approaches 1 for the reference vault sizes.
-- ADR-0018 is unchanged. Strict placement under ADR-0022, or explicit user acceptance of a weaker policy under ADR-0014, remains required. Actual domain-failure telemetry remains open. [Spike S10](../S10/README.md) examines cross-chunk correlation without repair; repair and placement dynamics remain open.
+- ADR-0018 is unchanged. Strict placement under ADR-0022, or explicit user acceptance of a weaker policy under ADR-0014, remains required. Actual domain-failure telemetry remains open. [Spike S10](../S10/README.md) examines cross-chunk correlation without repair; [spike S11](../S11/README.md) adds a limited repair stress test. Full-size repair and placement dynamics remain open.
 
 ## Limitations
 

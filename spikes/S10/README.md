@@ -46,7 +46,7 @@ Total replicas is 5. D=r means every chunk uses every domain; D=100r approaches 
 - No repair is modeled; this is a cross-chunk correlation stress test, not a complete durability model.
 - Chunk domain assignments are random and independent across chunks; real placement may be correlated.
 - Domain failure rates are planning assumptions, and domains fail independently in this spike.
-- Repair capacity constraints and placement dynamics can change the direction and size of the correlation effect.
+- Repair capacity constraints and placement dynamics can change the direction and size of the correlation effect; [spike S11](../S11/README.md) examines a limited repair stress case.
 
 ## Reproduce
 

@@ -1,0 +1,222 @@
+{
+  "model": "Event-driven vault Monte Carlo. Initial domains are shared across chunks; each chunk chooses r distinct initial domains. Domain failures remove all active replicas in the domain. Repair creates a new singleton domain unique to the chunk. Vault loss is at least one permanently lost chunk within one year.",
+  "assumptions": {
+    "chunk_counts": [
+      5,
+      10,
+      20
+    ],
+    "domain_failure_annual": [
+      0.1,
+      0.3
+    ],
+    "repair_mean_days": [
+      1.0,
+      7.0,
+      30.0
+    ],
+    "total_replicas": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "domain_multipliers": [
+      1,
+      2,
+      10
+    ],
+    "monte_carlo_trials_per_scenario": 10000,
+    "placement": "Strict distinct initial domains; shared global domain pool.",
+    "repair_placement": "Each repaired replica is placed in a new healthy singleton domain unique to the chunk.",
+    "scope": "Limited stress test combining S9 repair dynamics with S10 cross-chunk correlation."
+  },
+  "limitations": [
+    "Small chunk counts (5, 10, and 20) are used because elevated failure rates make Monte Carlo estimation measurable; full-size vaults are not simulated.",
+    "Domain failure rates are planning stress assumptions, not measurements.",
+    "Initial domains fail independently with exponential times; repair times are exponential.",
+    "Repair domains are unique to each chunk, so cross-chunk correlation comes only from initial domains.",
+    "Repair capacity constraints, domain availability during repair, and non-random placement are not modeled.",
+    "Low-probability docs/11 reference scenarios are not estimated by this Monte Carlo grid."
+  ],
+  "findings": {
+    "scenarios_with_shared_below_independent_beyond_four_standard_errors": 26,
+    "scenarios_with_shared_above_independent_beyond_four_standard_errors": 0,
+    "largest_shared_below_independent_difference": -0.23032106657297463
+  },
+  "validation": {
+    "cases": [
+      {
+        "check": "no_repair_shared_matches_S10",
+        "chunk_count": 10,
+        "total_replicas": 2,
+        "domain_count": 5,
+        "domain_failure_annual": 0.3,
+        "repair_mean_days": "none",
+        "placement_mode": "shared",
+        "reference_probability": 0.3604028452839001,
+        "monte_carlo_probability": 0.35635,
+        "monte_carlo_standard_error": 0.0033864780930931773,
+        "monte_carlo_losses": 7127,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 0.004052845283900097
+      },
+      {
+        "check": "no_repair_shared_matches_S10",
+        "chunk_count": 8,
+        "total_replicas": 3,
+        "domain_count": 6,
+        "domain_failure_annual": 0.3,
+        "repair_mean_days": "none",
+        "placement_mode": "shared",
+        "reference_probability": 0.12278308498353986,
+        "monte_carlo_probability": 0.121,
+        "monte_carlo_standard_error": 0.002306068082256029,
+        "monte_carlo_losses": 2420,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 0.0017830849835398649
+      },
+      {
+        "check": "no_repair_shared_matches_S10",
+        "chunk_count": 5,
+        "total_replicas": 2,
+        "domain_count": 2,
+        "domain_failure_annual": 0.5,
+        "repair_mean_days": "none",
+        "placement_mode": "shared",
+        "reference_probability": 0.25,
+        "monte_carlo_probability": 0.2514,
+        "monte_carlo_standard_error": 0.003067556356450522,
+        "monte_carlo_losses": 5028,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 0.0014000000000000123
+      },
+      {
+        "check": "single_chunk_matches_S9",
+        "chunk_count": 1,
+        "total_replicas": 3,
+        "domain_count": 3,
+        "domain_failure_annual": 0.5,
+        "repair_mean_days": 30.0,
+        "placement_mode": "shared",
+        "reference_probability": 0.004909658532863881,
+        "monte_carlo_probability": 0.0043,
+        "monte_carlo_standard_error": 0.00046268293679365357,
+        "monte_carlo_losses": 86,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 0.0006096585328638814
+      },
+      {
+        "check": "single_chunk_matches_S9",
+        "chunk_count": 1,
+        "total_replicas": 4,
+        "domain_count": 4,
+        "domain_failure_annual": 0.5,
+        "repair_mean_days": 30.0,
+        "placement_mode": "shared",
+        "reference_probability": 0.00034606473438056475,
+        "monte_carlo_probability": 0.0004,
+        "monte_carlo_standard_error": 0.00014139306913706908,
+        "monte_carlo_losses": 8,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 5.3935265619435265e-05
+      },
+      {
+        "check": "single_chunk_matches_S9",
+        "chunk_count": 1,
+        "total_replicas": 2,
+        "domain_count": 2,
+        "domain_failure_annual": 0.3,
+        "repair_mean_days": 7.0,
+        "placement_mode": "shared",
+        "reference_probability": 0.004681001236706021,
+        "monte_carlo_probability": 0.005,
+        "monte_carlo_standard_error": 0.0004987484335815,
+        "monte_carlo_losses": 100,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 0.00031899876329397926
+      },
+      {
+        "check": "independent_chunks_match_S9",
+        "chunk_count": 5,
+        "total_replicas": 3,
+        "domain_count": 15,
+        "domain_failure_annual": 0.3,
+        "repair_mean_days": 30.0,
+        "placement_mode": "independent",
+        "reference_probability": 0.0036564900035665642,
+        "monte_carlo_probability": 0.00365,
+        "monte_carlo_standard_error": 0.0004264198342009902,
+        "monte_carlo_losses": 73,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 6.4900035665641995e-06
+      },
+      {
+        "check": "independent_chunks_match_S9",
+        "chunk_count": 10,
+        "total_replicas": 2,
+        "domain_count": 20,
+        "domain_failure_annual": 0.5,
+        "repair_mean_days": 7.0,
+        "placement_mode": "independent",
+        "reference_probability": 0.159705612107072,
+        "monte_carlo_probability": 0.1583,
+        "monte_carlo_standard_error": 0.0025810957944253058,
+        "monte_carlo_losses": 3166,
+        "monte_carlo_trials": 20000,
+        "absolute_difference": 0.0014056121070719907
+      }
+    ],
+    "max_absolute_difference": 0.004052845283900097,
+    "all_within_four_standard_errors": true,
+    "convergence_cases": [
+      {
+        "chunk_count": 20,
+        "total_replicas": 2,
+        "domain_count": 2,
+        "domain_failure_annual": 0.3,
+        "repair_mean_days": 30.0,
+        "initial_probability_10k": 0.0691,
+        "initial_standard_error_10k": 0.0025362411162978965,
+        "convergence_probability_40k": 0.075075,
+        "convergence_standard_error_40k": 0.0013175616150203375,
+        "convergence_losses": 3003,
+        "convergence_trials": 40000,
+        "absolute_difference": 0.005975000000000008,
+        "combined_standard_error": 0.002858056614095494
+      },
+      {
+        "chunk_count": 20,
+        "total_replicas": 2,
+        "domain_count": 20,
+        "domain_failure_annual": 0.3,
+        "repair_mean_days": 30.0,
+        "initial_probability_10k": 0.2847,
+        "initial_standard_error_10k": 0.004512714371639313,
+        "convergence_probability_40k": 0.2765,
+        "convergence_standard_error_40k": 0.0022363348921840844,
+        "convergence_losses": 11060,
+        "convergence_trials": 40000,
+        "absolute_difference": 0.008199999999999985,
+        "combined_standard_error": 0.005036445646485228
+      },
+      {
+        "chunk_count": 20,
+        "total_replicas": 3,
+        "domain_count": 30,
+        "domain_failure_annual": 0.3,
+        "repair_mean_days": 7.0,
+        "initial_probability_10k": 0.0016,
+        "initial_standard_error_10k": 0.0003996798718974975,
+        "convergence_probability_40k": 0.001225,
+        "convergence_standard_error_40k": 0.00017489277965370667,
+        "convergence_losses": 49,
+        "convergence_trials": 40000,
+        "absolute_difference": 0.0003750000000000001,
+        "combined_standard_error": 0.00043626996730808783
+      }
+    ],
+    "all_convergence_checks_within_four_combined_standard_errors": true
+  }
+}
