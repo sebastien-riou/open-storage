@@ -13,4 +13,4 @@ The site is generated from docs/ using mkdocs.yml.
 
 ## Hosting
 
-The repository includes .readthedocs.yaml for a Read the Docs build using MkDocs. The documentation can also be hosted on GitHub Pages or another static host.
+GitHub Pages is the selected public documentation host; see ADR-0026. The repository also includes .readthedocs.yaml for an alternative Read the Docs build using MkDocs.
