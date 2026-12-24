@@ -1,17 +1,17 @@
 # 02 - Architecture
 
-Status: draft. This page is the system overview and terminology map for the rest of the documentation. Detailed decisions remain in the linked ADRs.
+Status: draft. This page is the system overview and terminology map for the rest of the documentation. ADR-0027 makes clear that a phone-only setup is valid and the home node is optional.
 
 ## System overview
 
-open-storage keeps an encrypted vault on the user's own devices and, optionally, on other storage peers. The official app and system file providers are the user surface. Sync, encryption, placement, integrity checking, and repair happen below that surface.
+open-storage keeps an encrypted vault on the user's own devices and, optionally, on other storage peers. A phone alone is a valid minimal setup. Desktop and home node are optional additional devices. The official app and system file providers are the user surface. Sync, encryption, placement, integrity checking, and repair happen below that surface.
 
 ```mermaid
 flowchart LR
   subgraph Own[User-controlled devices]
-    Phone[Phone]
-    Desktop[Desktop or laptop]
-    Home[Home node]
+    Phone[Phone or phone-only setup]
+    Desktop[Optional desktop or laptop]
+    Home[Optional home node]
   end
   subgraph Remote[Optional remote storage]
     Barter[Barter storage peers]
@@ -32,9 +32,9 @@ flowchart LR
   Desktop -. transport .-> Relay
 ```
 
-Solid links represent encrypted peer sync or storage transfer. Dotted links represent discovery or transport helpers. Directory servers never hold vault data or private keys. Relays and push helpers may see metadata, never plaintext or keys.
+Solid links represent possible encrypted peer sync or storage transfer when the devices are present. Dotted links represent discovery or transport helpers. Directory servers never hold vault data or private keys. Relays and push helpers may see metadata, never plaintext or keys.
 
-The home node is a peer with better availability, not a central server. It holds no keys that other user devices do not hold.
+When present, the home node is a peer with better availability, not a central server. It is optional and holds no keys that other user devices do not hold.
 
 ## Terms used in this documentation
 
@@ -49,7 +49,7 @@ The home node is a peer with better availability, not a central server. It holds
 | Conflict copy | A preserved losing version from concurrent edits under ADR-0021. |
 | Available offline | Per-device state where chunks are stored locally and kept synchronized. Pinned content is not automatically evicted. |
 | Online-only | Per-device state where the device keeps metadata and a placeholder but not the content chunks. Opening the file downloads it on demand. |
-| Complete copy | At least one full copy in the user's own storage, on a device or home node. Selective sync must never silently remove the last complete copy. |
+| Complete copy | At least one full copy in the user's own storage, on a device or home node. For a phone-only setup, the complete copy is on the phone. Selective sync must never silently remove the last complete copy. |
 
 ### Keys and encryption
 
@@ -69,7 +69,7 @@ The home node is a peer with better availability, not a central server. It holds
 | Term | Meaning |
 | --- | --- |
 | Chunk | A fixed-size 4 MiB plaintext chunk, provisional under ADR-0015. Only changed chunks need to be transferred after a file edit. |
-| Home node | A headless Linux agent on an internet box, NAS, Raspberry Pi, mini-PC, or similar always-on device. It is a durability anchor and LAN hub. |
+| Home node | Optional headless Linux agent on an internet box, NAS, Raspberry Pi, mini-PC, or similar always-on device. When present, it can serve as a durability anchor and LAN hub. It is not required for a phone-only setup. |
 | Storage peer | Any node that stores encrypted chunk blobs, including own devices, barter peers, and service providers. Peers never receive plaintext or keys. |
 | Replica | One stored copy of a chunk or placement unit on a peer. The provisional default is 4 remote replicas plus at least one complete user-owned copy. |
 | Remote shard | The remote copy of a placement unit tracked by integrity challenges and repair. The exact challenge unit remains provisional. |
@@ -100,16 +100,16 @@ The sync engine detects filesystem changes and creates a new signed version. The
 
 | Class | Role | Notes |
 | --- | --- | --- |
-| Phone (iOS/Android) | Full sync client; thin storage provider at most | OS kills background network tasks; unreliable as a storage node |
-| Desktop/laptop (Linux/Windows/macOS) | Full sync client; primary storage provider | Can be assumed online-ish for hours per day |
-| Home node (internet box, NAS, Raspberry Pi, mini-PC) | Always-on provider and LAN hub | First-class device class in the MVP; see ADR-0005 |
-| NAS/server (future) | Always-on provider, strongest durability contribution | Later phase |
+| Phone (iOS/Android) | Full sync client; thin storage provider at most | Minimum device class; phone-only setup is valid |
+| Desktop/laptop (Linux/Windows/macOS) | Optional full sync client and storage provider | Optional additional device; can be assumed online-ish for hours per day |
+| Home node (internet box, NAS, Raspberry Pi, mini-PC) | Optional always-on provider and LAN hub when present | Optional device class; see ADR-0027 |
+| NAS/server (future) | Optional always-on provider, strongest durability contribution | Optional later-phase device |
 
-Consequence: a user's own data must be redundant across at least one device class that is online daily. Phones are clients first. A home node is the ideal durability anchor: always on, on mains power, on the home LAN.
+A phone-only setup is valid. Additional devices and a home node can improve availability and durability when present, but they are not required for setup or sync.
 
-## The home node (internet boxes and friends)
+## Optional home node (internet boxes and friends)
 
-Most users in France have an always-on box at home. Capabilities vary widely by model:
+Some users have an always-on box at home. Capabilities vary widely by model:
 
 * **Freebox Delta and Ultra**: Freebox OS exposes a documented REST API and supports apps, VMs and Docker. Native or container-based integration is realistic.
 * **Freebox Pop**: app support exists, but the VM-based Docker route is not available on the validated Pop V8 r1 with Freebox OS 4.13.1. Use the native package/binary path.
@@ -129,14 +129,14 @@ ADR-0020 sets the minimum reference at **Raspberry Pi 3 Model B class**: 1 GB RA
 
 The S6 planning budget is 512 MiB of RAM for the agent and its runtime within the device's 1 GB total, with no swap-dependent correctness. This is a provisional design budget, not a measured agent result. Model B+ devices are in the same reference class but do not change the minimum. Actual agent, container, storage, and network behavior remain subject to S6 validation.
 
-Roles the home node plays:
+When present, the home node can play these roles:
 
-* **Durability anchor**: the always-on replica of the vault; data placed there meets the "one online device" requirement even if all laptops are closed for a week.
+* **Durability anchor**: an always-on replica of the vault that can improve durability when other devices are closed.
 * **LAN hub**: when phones and laptops are home, they sync against the box at LAN speed, avoiding mobile data and cloud round-trips.
 * **Future storage-sharing provider**: an always-on node is the highest-quality contributor to the barter network (v2).
-* **Preferred primary full copy** when selective sync is enabled (ADR-0012).
+* **Optional preferred primary full copy** when selective sync is enabled (ADR-0012).
 
-The home node runs the same chunked store, placement, and transport layers, minus the GUI. It is just a peer with better availability, not a special server: it holds no keys that other devices do not hold, and it must not become a single point of failure for confidentiality.
+When present, the home node runs the same chunked store, placement, and transport layers, minus the GUI. It is just a peer with better availability, not a special server: it holds no keys that other devices do not hold, and it must not become a single point of failure for confidentiality.
 
 ## Selective sync and chunk presence
 
@@ -144,7 +144,7 @@ The chunk store supports both local chunks and remote chunk references. A manife
 
 * Per-device states are available offline and online-only (ADR-0012).
 * Per-device presence is local cache metadata, not part of the signed vault manifest (ADR-0015).
-* The complete-copy invariant requires at least one complete copy in the user's own storage, on a device or home node.
+* The complete-copy invariant requires at least one complete copy in the user's own storage, on a device or home node. For a phone-only setup, this is the phone.
 * On-demand download fetches missing chunk blobs through the same verified protocol as normal sync.
 * Eviction applies only to online-only cached chunks, never to pinned available-offline content, and never to the last complete copy.
 
@@ -157,6 +157,7 @@ The chunk store supports both local chunks and remote chunk references. A manife
 
 ## Open questions
 
+* Phone-only durability and recovery expectations when the phone is the only user-owned device.
 * Chunk size validation and possible content-defined chunking fallback (ADR-0015, spike S3).
 * Home-node agent resource envelope and target-device validation on the ADR-0020 Raspberry Pi 3 baseline (spike S6).
 * Automatic eviction policy for online-only cached chunks.
