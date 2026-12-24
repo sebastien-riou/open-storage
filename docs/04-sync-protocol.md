@@ -10,16 +10,16 @@ Status: draft
 - Chunk format and identifiers are defined in ADR-0015. Per-device presence is local cache metadata, not part of the signed vault manifest.
 - Conflict resolution is defined in ADR-0021, which supersedes ADR-0017: ancestry-based versioned last-writer-wins with deterministic tie-breakers and conflict copies.
 
-## Device states and the complete-copy invariant
+## Device states and recoverability
 
 Each file or folder has a per-device state:
 
 - **Available offline**: chunks are stored locally and kept synchronized. Pinned content is never automatically evicted.
 - **Online-only**: the device stores metadata and a placeholder, but not the content chunks. Opening the file downloads it on demand.
 
-The primary full-copy device defaults to available offline. Other devices default existing content to online-only. Users can mark files or folders available offline on any device.
+When another user-owned device or home node is available, the primary full-copy device defaults to available offline and other devices default existing content to online-only. A phone-only setup defaults existing content to online-only and does not designate the phone as a complete copy. Users can mark files or folders available offline on any device.
 
-At least one complete copy must exist in the user's own storage, on a device or home node. The app designates a primary copy and protects it from eviction. If no complete copy exists, the app warns the user and offers to pin content on another device or use a home node. Selective sync must never silently remove the last complete copy.
+The app protects recoverability rather than requiring a complete copy on every setup. For setups with a user-owned complete copy, selective sync must never silently remove the last one. A phone-only setup must enroll a remote storage provider and participate in barter exchange under ADR-0029, and the vault must remain recoverable from that remote placement.
 
 ## Change detection
 
@@ -32,7 +32,7 @@ At least one complete copy must exist in the user's own storage, on a device or 
 - **Online-only files**: opening a file fetches missing chunk blobs from any reachable peer using the normal verified chunk protocol. Downloads can be cancelled and resumed. Offline devices show a placeholder and cannot edit the file.
 - **Available offline files**: chunks remain local and synchronize automatically when the device is online.
 - **Creating or editing**: requires local chunks. An online-only file must be downloaded first; if it cannot be downloaded, editing is blocked.
-- **Eviction**: only online-only cached chunks may be evicted for disk pressure or a manual free-up-space action. Available offline content is never automatically evicted, and the last complete copy is protected.
+- **Eviction**: only online-only cached chunks may be evicted for disk pressure or a manual free-up-space action. Available offline content is never automatically evicted, and the required recoverable placement is protected. Phone-only setups follow ADR-0029 instead of requiring a phone complete copy.
 
 ## Conflict resolution (ADR-0021, superseding ADR-0017)
 
