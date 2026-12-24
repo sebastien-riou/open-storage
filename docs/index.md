@@ -1,6 +1,6 @@
 # open-storage
 
-open-storage is a docs-first project for encrypted distributed personal storage with multi-device sync and optional barter-based storage sharing.
+open-storage is a docs-first project for encrypted distributed personal storage with multi-device sync and barter-based storage sharing required for phone-only setups.
 
 ## Status
 
