@@ -14,7 +14,6 @@ The project is in the documentation and architecture phase. ADR-0024 keeps the c
 - [Desktop](22-desktop.md)
 - [iOS](23-mobile-ios.md)
 - [Android](24-mobile-android.md)
-- [Architecture](02-architecture.md)
 - [ADRs](https://github.com/sebastien-riou/open-storage/tree/main/adr)
 - [Spikes](https://github.com/sebastien-riou/open-storage/tree/main/spikes)
 
