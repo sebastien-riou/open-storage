@@ -1,0 +1,44 @@
+site_name: open-storage
+site_description: Documentation for the open-storage project
+repo_name: open-storage
+repo_url: https://github.com/sebastien-riou/open-storage
+docs_dir: docs
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+plugins:
+  - search
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Components:
+      - Core: 20-core.md
+      - Home-node agent: 21-home-node-agent.md
+      - Desktop: 22-desktop.md
+      - iOS: 23-mobile-ios.md
+      - Android: 24-mobile-android.md
+  - Architecture:
+      - Vision: 00-vision.md
+      - Threat model: 01-threat-model.md
+      - Architecture: 02-architecture.md
+      - Key management: 03-key-management.md
+      - Sync protocol: 04-sync-protocol.md
+      - Storage sharing: 05-storage-sharing.md
+      - Integrity challenges: 06-integrity-challenges.md
+      - MVP scope: 07-mvp-scope.md
+      - Non-goals: 08-non-goals.md
+      - Sharing: 09-sharing.md
+      - Service providers: 10-service-providers.md
+      - Durability model: 11-durability-model.md
+      - Failure-domain placement: 12-failure-domain-placement.md
+      - Failure-domain wire format: 13-failure-domain-wire-format.md
+  - Repository:
+      - ADRs: https://github.com/sebastien-riou/open-storage/tree/main/adr
+      - Spikes: https://github.com/sebastien-riou/open-storage/tree/main/spikes
+markdown_extensions:
+  - admonition
+  - tables
+  - fenced_code
