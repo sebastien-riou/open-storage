@@ -8,6 +8,7 @@ The project is in the documentation and architecture phase. ADR-0024 keeps the c
 
 ## Documentation map
 
+- [System overview and architecture](02-architecture.md)
 - [Core](20-core.md)
 - [Home-node agent](21-home-node-agent.md)
 - [Desktop](22-desktop.md)

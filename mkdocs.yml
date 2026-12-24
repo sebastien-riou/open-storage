@@ -23,7 +23,7 @@ nav:
   - Architecture:
       - Vision: 00-vision.md
       - Threat model: 01-threat-model.md
-      - Architecture: 02-architecture.md
+      - System overview: 02-architecture.md
       - Key management: 03-key-management.md
       - Sync protocol: 04-sync-protocol.md
       - Storage sharing: 05-storage-sharing.md
@@ -41,4 +41,8 @@ nav:
 markdown_extensions:
   - admonition
   - tables
-  - fenced_code
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
