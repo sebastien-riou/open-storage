@@ -1,6 +1,6 @@
 # ADR-0028: Phone-only setups use remote storage subscription instead of home node
 
-Status: accepted
+Status: superseded by ADR-0029
 
 ## Context
 

@@ -1,6 +1,6 @@
 # ADR-0004: Storage sharing is barter-based, no payments
 
-Status: accepted
+Status: accepted; phone-only exception in ADR-0029
 
 ## Context
 

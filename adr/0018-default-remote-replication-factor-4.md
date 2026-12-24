@@ -1,6 +1,6 @@
 # ADR-0018: Default remote replication factor 4
 
-Status: accepted
+Status: accepted; phone-only complete-copy clause superseded by ADR-0029
 
 Supersedes: ADR-0014, default replication factor clause only
 

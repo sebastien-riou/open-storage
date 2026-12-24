@@ -1,6 +1,6 @@
 # ADR-0022: Failure-domain-aware replica placement
 
-Status: accepted
+Status: accepted; complete-copy wording amended by ADR-0029
 
 ## Context
 

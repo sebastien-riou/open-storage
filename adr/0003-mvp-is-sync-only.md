@@ -1,6 +1,6 @@
 # ADR-0003: MVP is sync-only; storage sharing is v2
 
-Status: accepted
+Status: accepted; phone-only durable setup deferred by ADR-0029
 
 ## Context
 

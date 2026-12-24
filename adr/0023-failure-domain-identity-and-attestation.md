@@ -1,6 +1,6 @@
 # ADR-0023: Failure-domain IDs are registry-issued and strict external placement requires independent attestation
 
-Status: accepted
+Status: accepted; complete-copy wording amended by ADR-0029
 
 ## Context
 

@@ -1,6 +1,6 @@
 # ADR-0012: Selective sync with on-demand files and a complete-copy invariant
 
-Status: accepted
+Status: accepted; local complete-copy invariant superseded by ADR-0029
 
 ## Context
 
