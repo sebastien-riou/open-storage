@@ -1,6 +1,6 @@
 # open-storage
 
-Encrypted, distributed storage for the masses: your devices, kept in sync, with zero-knowledge encryption, selective sync, an optional barter-based storage sharing network, managed storage services from independent providers, directory-based discovery, and easy file/folder sharing.
+Encrypted, distributed storage for the masses: your devices, kept in sync, with zero-knowledge encryption, selective sync, barter-based storage sharing required for phone-only setups, managed storage services from independent providers, directory-based discovery, and easy file/folder sharing.
 
 ## Status
 
@@ -28,25 +28,26 @@ Encrypted, distributed storage for the masses: your devices, kept in sync, with 
 See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 
 - ADR-0002: docs before code
-- ADR-0003: MVP is sync-only, sharing stubbed
+- ADR-0003: MVP is sync-only, sharing stubbed; phone-only durable setup deferred by ADR-0029
 - ADR-0004: barter model, no payments
-- ADR-0005: home node (French internet boxes and friends) is a first-class device class
+- ADR-0005: home node device class, superseded by ADR-0029
 - ADR-0006: envelope encryption with per-container keys; key wrapping is the only sharing primitive
 - ADR-0007: snapshot bundles at MVP, identity shares as fast-follow
 - ADR-0008: post-quantum cryptography from day one, hybrid schemes per EU guidance
 - ADR-0009: crypto-agility as a format and process requirement
 - ADR-0010: recovery phrase as root of trust; QR enrollment without raw root keys
 - ADR-0011: service providers may operate storage for subscribers; official app remains the client
-- ADR-0012: selective sync with on-demand files and a complete-copy invariant
+- ADR-0012: selective sync with on-demand files; local complete-copy invariant amended by ADR-0029
 - ADR-0013: discovery-only directory servers with signed pseudonymous identity records and a stable user identity key
 - ADR-0014: negotiable replication and integrity-checking policy
 - ADR-0015: fixed-size chunks and versioned chunk store format
 - ADR-0016: AES-256-GCM as the default chunk encryption suite
 - ADR-0017: versioned last-writer-wins with hybrid logical timestamps and preserved conflict copies (superseded by ADR-0021)
-- ADR-0018: default remote replication factor 4, plus the user's complete copy
+- ADR-0018: default remote replication factor 4 where a user-owned complete copy exists; phone-only review under ADR-0029
 - ADR-0021: ancestry-based conflict resolution with deterministic tie-breakers
 - ADR-0022: failure-domain-aware replica placement
 - ADR-0023: registry-issued failure-domain IDs and independent attestation for strict external placement
+- ADR-0029: phone-only setups require a remote storage provider and barter participation, without a complete copy on the phone
 
 ## Feasibility spikes
 

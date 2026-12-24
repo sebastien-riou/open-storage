@@ -1,6 +1,6 @@
 # 12 - Failure-domain placement metadata and records
 
-Status: draft. Implements ADR-0022 and ADR-0023. Logical schema; canonical wire encoding is in docs/13.
+Status: draft. Implements ADR-0022 and ADR-0023, with phone-only placement amended by ADR-0029. Logical schema; canonical wire encoding is in docs/13.
 
 ## Scope
 
@@ -40,7 +40,7 @@ A placement request carries the existing replication and checking policy from AD
 |---|---|
 | placement_unit | Chunk ID or future erasure-coded fragment-set ID. |
 | failure_domain_policy | strict or best_effort. Strict is the default request under ADR-0022. |
-| excluded_domain_ids | Domain IDs already used by other replicas of the placement unit, including the user's complete copy. |
+| excluded_domain_ids | Domain IDs already used by other replicas of the placement unit, including all user-owned replicas. |
 | replication_factor | Requested total replica count under ADR-0014 and ADR-0018. |
 | check_interval_seconds | Requested base checking interval; jitter is applied by the client. |
 
@@ -64,7 +64,7 @@ These are owner-side placement and repair records, not chunk blob fields. If syn
 
 ## Placement and repair rules
 
-1. Strict placement requires pairwise-disjoint domain sets across all replicas, including user-owned copies.
+1. Strict placement requires pairwise-disjoint domain sets across all replicas, including all user-owned replicas.
 2. Strict external placement also requires valid independent attestation under ADR-0023.
 3. Empty, expired, invalid, or conflicting domain metadata is unknown and does not satisfy strict placement.
 4. Best-effort placement may accept collisions or self-declared metadata only after explicit user acceptance.

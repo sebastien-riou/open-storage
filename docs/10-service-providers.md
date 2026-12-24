@@ -1,6 +1,6 @@
 # 10 - Service providers (managed storage on behalf of subscribers)
 
-Status: draft. Depends on ADR-0011, ADR-0013, and ADR-0022.
+Status: draft. Depends on ADR-0011, ADR-0013, ADR-0022, and ADR-0029.
 
 ## Motivation
 
@@ -36,9 +36,9 @@ Model A is preferred: maximum interoperability, minimal custom protocol surface,
 
 ## Placement and durability policy
 
-- A vault's placement always includes the user's own devices plus at least one independent source. A single provider never becomes the sole copy of anything. Provider diversity alone does not guarantee failure-domain independence.
+- A vault's placement always includes at least one independent source and, when available, the user's own devices. Phone-only setups must use a provider subscription and barter participation under ADR-0029. A single provider never becomes the sole copy of anything. Provider diversity alone does not guarantee failure-domain independence.
 - Multi-provider support: a user may enroll several providers; placement spreads across them. Switching providers is a placement change with re-replication, not a provider-performed migration.
-- Failure-domain isolation: placement requests default to distinct failure domains for all replicas, including the user's complete copy (ADR-0022). Providers advertise signed failure-domain metadata; strict external placement requires independent attestation (ADR-0023). Unknown or conflicting domains do not count toward strict placement, and repair re-places collisions.
+- Failure-domain isolation: placement requests default to distinct failure domains for all replicas, including all user-owned replicas (ADR-0022, ADR-0029). Providers advertise signed failure-domain metadata; strict external placement requires independent attestation (ADR-0023). Unknown or conflicting domains do not count toward strict placement, and repair re-places collisions.
 - Provider SLAs (uptime, support) are a commercial layer above the protocol; the protocol-level guarantees remain challenges, scoring, eviction, and repair (docs/06).
 
 ## Metadata note (accepted trade-off)
@@ -48,10 +48,11 @@ The provider's infrastructure sees which subscriber stores what volume and when,
 ## Relationship to the barter network (docs/05)
 
 - Providers contribute professional, always-on capacity; barter users contribute personal capacity. Both are peers with the same protocol guarantees.
+- Phone-only users must participate in the barter exchange under ADR-0029; provider capacity alone does not satisfy this requirement.
 - Barter accounting remains per-pair and optional; providers may alternatively charge subscribers directly (out of protocol scope, ADR-0011).
 - A provider's high uptime makes it the highest-quality capacity source; reputation and challenge scoring treat it accordingly.
 
 ## Phasing
 
 - Not in MVP. The peer/placement interfaces built for MVP must simply not assume "peer = personal device".
-- Later phase: provider onboarding UI in the official app, provider and identity directory listing (discovery metadata caveats apply, ADR-0013), provider interoperability test suite.
+- Later phase: provider onboarding UI in the official app, provider and identity directory listing (discovery metadata caveats apply, ADR-0013), provider interoperability test suite, and phone-only barter participation required by ADR-0029.

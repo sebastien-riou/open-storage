@@ -11,8 +11,8 @@ Encrypted, distributed storage that ordinary people can set up in minutes: their
 1. **Easy**: setup in minutes on mainstream devices (iPhone, Android, Linux, Windows, macOS). No CLI, no config files for the basic path.
 2. **Private by construction**: data is encrypted on-device before it is transmitted or stored anywhere else. Peers holding data cannot read it.
 3. **Reliable**: a user's data survives the loss or replacement of any single device, with repair happening automatically.
-4. **No infrastructure dependency**: works peer-to-peer between user devices; no central server holding data or keys.
-5. **Fair sharing (opt-in)**: users can contribute storage in exchange for storage, without money, accounts with third parties, or cryptocurrency.
+4. **No central project dependency**: works peer-to-peer between user devices; the project does not host data or keys. Phone-only setups use independent providers and barter peers under ADR-0029.
+5. **Fair sharing**: users can contribute storage in exchange for storage through barter, without money or cryptocurrency for the exchange itself. Phone-only users must participate and use a remote storage provider under ADR-0029.
 
 ## Audience
 
