@@ -1,6 +1,6 @@
 # ADR-0027: Phone-only setup is valid and the home node is optional
 
-Status: accepted
+Status: superseded by ADR-0028
 
 ## Context
 

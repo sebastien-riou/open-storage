@@ -1,6 +1,6 @@
 # ADR-0005: The home node (internet box and friends) is a first-class device class in the MVP
 
-Status: superseded by ADR-0027
+Status: superseded by ADR-0028
 
 ## Context
 

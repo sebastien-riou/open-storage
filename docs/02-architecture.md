@@ -1,10 +1,10 @@
 # 02 - Architecture
 
-Status: draft. This page is the system overview and terminology map for the rest of the documentation. ADR-0027 makes clear that a phone-only setup is valid and the home node is optional.
+Status: draft. This page is the system overview and terminology map for the rest of the documentation. ADR-0028 makes clear that a phone-only setup is valid and that a remote storage subscription can replace the home node.
 
 ## System overview
 
-open-storage keeps an encrypted vault on the user's own devices and, optionally, on other storage peers. A phone alone is a valid minimal setup. Desktop and home node are optional additional devices. The official app and system file providers are the user surface. Sync, encryption, placement, integrity checking, and repair happen below that surface.
+open-storage keeps an encrypted vault on the user's own devices and, optionally, on other storage peers. A phone alone is a valid minimal setup for sync. For phone-only durability, the preferred alternative to a home node is a remote storage subscription. Desktop and home node are optional additional devices. The official app and system file providers are the user surface. Sync, encryption, placement, integrity checking, and repair happen below that surface.
 
 ```mermaid
 flowchart LR
@@ -15,7 +15,7 @@ flowchart LR
   end
   subgraph Remote[Optional remote storage]
     Barter[Barter storage peers]
-    Service[Service providers]
+    Subscription[Remote storage subscription]
   end
   Directory[Directory servers]
   Relay[Relays and push helpers]
@@ -25,14 +25,16 @@ flowchart LR
   Desktop --- Home
   Home --- Barter
   Desktop --- Barter
-  Home --- Service
+  Home --- Subscription
+  Phone --- Subscription
+  Desktop --- Subscription
   Phone -. discovery .-> Directory
   Desktop -. discovery .-> Directory
   Phone -. transport .-> Relay
   Desktop -. transport .-> Relay
 ```
 
-Solid links represent possible encrypted peer sync or storage transfer when the devices are present. Dotted links represent discovery or transport helpers. Directory servers never hold vault data or private keys. Relays and push helpers may see metadata, never plaintext or keys.
+Solid links represent possible encrypted peer sync or storage transfer when the devices are present. For phone-only setups, the remote storage subscription provides the always-on independent replica instead of a home node. Dotted links represent discovery or transport helpers. Directory servers never hold vault data or private keys. Relays and push helpers may see metadata, never plaintext or keys.
 
 When present, the home node is a peer with better availability, not a central server. It is optional and holds no keys that other user devices do not hold.
 
@@ -49,7 +51,7 @@ When present, the home node is a peer with better availability, not a central se
 | Conflict copy | A preserved losing version from concurrent edits under ADR-0021. |
 | Available offline | Per-device state where chunks are stored locally and kept synchronized. Pinned content is not automatically evicted. |
 | Online-only | Per-device state where the device keeps metadata and a placeholder but not the content chunks. Opening the file downloads it on demand. |
-| Complete copy | At least one full copy in the user's own storage, on a device or home node. For a phone-only setup, the complete copy is on the phone. Selective sync must never silently remove the last complete copy. |
+| Complete copy | At least one full copy in the user's own storage, on a device or home node. For a phone-only setup, the complete copy is on the phone and the remote storage subscription provides an independent replica. Selective sync must never silently remove the last complete copy. |
 
 ### Keys and encryption
 
@@ -70,6 +72,7 @@ When present, the home node is a peer with better availability, not a central se
 | --- | --- |
 | Chunk | A fixed-size 4 MiB plaintext chunk, provisional under ADR-0015. Only changed chunks need to be transferred after a file edit. |
 | Home node | Optional headless Linux agent on an internet box, NAS, Raspberry Pi, mini-PC, or similar always-on device. When present, it can serve as a durability anchor and LAN hub. It is not required for a phone-only setup. |
+| Remote storage subscription | Managed storage from an independent provider. For phone-only setups, it replaces the home node as the always-on independent replica. It never holds plaintext or keys and is never the sole copy. |
 | Storage peer | Any node that stores encrypted chunk blobs, including own devices, barter peers, and service providers. Peers never receive plaintext or keys. |
 | Replica | One stored copy of a chunk or placement unit on a peer. The provisional default is 4 remote replicas plus at least one complete user-owned copy. |
 | Remote shard | The remote copy of a placement unit tracked by integrity challenges and repair. The exact challenge unit remains provisional. |
@@ -100,16 +103,18 @@ The sync engine detects filesystem changes and creates a new signed version. The
 
 | Class | Role | Notes |
 | --- | --- | --- |
-| Phone (iOS/Android) | Full sync client; thin storage provider at most | Minimum device class; phone-only setup is valid |
+| Phone (iOS/Android) | Full sync client; thin storage provider at most | Minimum device class; phone-only setup can use a remote storage subscription for always-on durability |
 | Desktop/laptop (Linux/Windows/macOS) | Optional full sync client and storage provider | Optional additional device; can be assumed online-ish for hours per day |
-| Home node (internet box, NAS, Raspberry Pi, mini-PC) | Optional always-on provider and LAN hub when present | Optional device class; see ADR-0027 |
+| Home node (internet box, NAS, Raspberry Pi, mini-PC) | Optional always-on provider and LAN hub when present | Optional self-hosted alternative to a remote storage subscription; see ADR-0028 |
 | NAS/server (future) | Optional always-on provider, strongest durability contribution | Optional later-phase device |
 
-A phone-only setup is valid. Additional devices and a home node can improve availability and durability when present, but they are not required for setup or sync.
+A phone-only setup is valid. For always-on durability, a remote storage subscription can replace the home node when no suitable home hardware is available. Additional devices and a home node can improve availability and durability when present, but they are not required for setup or sync.
 
-## Optional home node (internet boxes and friends)
+## Optional home node and remote storage subscription
 
-Some users have an always-on box at home. Capabilities vary widely by model:
+Some users have an always-on box at home. For users without suitable home hardware, a remote storage subscription is the preferred replacement for the home node. The home node remains an optional self-hosted alternative.
+
+Home node capabilities vary widely by model:
 
 * **Freebox Delta and Ultra**: Freebox OS exposes a documented REST API and supports apps, VMs and Docker. Native or container-based integration is realistic.
 * **Freebox Pop**: app support exists, but the VM-based Docker route is not available on the validated Pop V8 r1 with Freebox OS 4.13.1. Use the native package/binary path.
@@ -144,7 +149,7 @@ The chunk store supports both local chunks and remote chunk references. A manife
 
 * Per-device states are available offline and online-only (ADR-0012).
 * Per-device presence is local cache metadata, not part of the signed vault manifest (ADR-0015).
-* The complete-copy invariant requires at least one complete copy in the user's own storage, on a device or home node. For a phone-only setup, this is the phone.
+* The complete-copy invariant requires at least one complete copy in the user's own storage, on a device or home node. For a phone-only setup, this is the phone, with an independent replica from a remote storage subscription when enabled.
 * On-demand download fetches missing chunk blobs through the same verified protocol as normal sync.
 * Eviction applies only to online-only cached chunks, never to pinned available-offline content, and never to the last complete copy.
 
@@ -157,7 +162,7 @@ The chunk store supports both local chunks and remote chunk references. A manife
 
 ## Open questions
 
-* Phone-only durability and recovery expectations when the phone is the only user-owned device.
+* Phone-only durability and recovery runbooks with a remote storage subscription, including provider outage, bankruptcy, and recovery-key handling.
 * Chunk size validation and possible content-defined chunking fallback (ADR-0015, spike S3).
 * Home-node agent resource envelope and target-device validation on the ADR-0020 Raspberry Pi 3 baseline (spike S6).
 * Automatic eviction policy for online-only cached chunks.
