@@ -1,6 +1,6 @@
 # ADR-0011: Service providers may operate storage on behalf of subscribers; the official app remains the client
 
-Status: accepted; phone-only requirement in ADR-0029
+Status: accepted; phone-only requirement in ADR-0029; direct peer subscription model amended by ADR-0030
 
 ## Context
 

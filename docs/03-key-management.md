@@ -1,6 +1,6 @@
 # 03 - Key management
 
-Status: draft. Recovery is decided in ADR-0010, directory discovery and stable user identity in ADR-0013; algorithms and agility are covered by ADR-0008 and ADR-0009.
+Status: draft. Recovery is decided in ADR-0010, directory discovery and stable user identity in ADR-0013; algorithms and agility are covered by ADR-0008 and ADR-0009. Scoped subscription peer identity is covered by ADR-0030.
 
 ## Key inventory
 
@@ -8,6 +8,7 @@ Status: draft. Recovery is decided in ADR-0010, directory discovery and stable u
 - **Root key**: derived from the recovery phrase. Each enrolled device holds a wrapped copy protected by its OS or hardware keystore.
 - **Stable user identity keypair**: generated at vault creation for sharing and directory records. The public key remains stable; the private key is wrapped under the root key and distributed to devices (ADR-0013).
 - **Per-device keypairs**: hybrid (ADR-0008): X25519 + ML-KEM-768 for establishment and wrapping, Ed25519 + ML-DSA-65 for signatures.
+- **Scoped storage-peer identity keypair**: held by a provider-operated subscription service for peer authentication, integrity checks, and barter accounting. It is separate from vault keys and cannot decrypt vault data (ADR-0030).
 - **Container (folder) data keys**: symmetric, wrapped under parent keys up to the root key (ADR-0006). They are exposed only in wrapped form to verified recipients.
 - **Signing keys**: hybrid, used for manifests and challenge or invitation signatures.
 
@@ -19,6 +20,8 @@ Every device gets its OWN long-term signing keypair. Devices never share a long-
 2. **Compromise isolation.** Each device keypair lives only on its device, ideally hardware-backed (iOS Secure Enclave, Android StrongBox, TPM), which is only possible if the private key never has to be exported to siblings.
 3. **Attribution and audit.** Every manifest update, invitation, and challenge response carries a device signature, so the product can answer which device made a change when debugging conflicts or investigating a suspected compromised device.
 4. **Protocol hygiene.** Authenticated key establishment assumes each party presents its own identity key. Two devices sharing one long-term identity confuses transcript binding.
+
+Provider-operated subscription services are storage peers, not enrolled user devices. Under ADR-0030, each service holds a separate scoped storage-peer identity keypair for protocol authentication and barter accounting. This key is not a vault key and cannot decrypt vault data. No recovery phrase, raw root key, vault private key, container key, or content key is sent to the service.
 
 The stable user identity keypair is different from device keys. It identifies the user across devices and root rotation for sharing and directory records. Its private key is wrapped under the root key and distributed to devices; root rotation re-wraps it without changing the public identity.
 
@@ -60,10 +63,10 @@ Social recovery, Shamir splits, and cloud escrow are deferred. Encrypted cloud b
 
 ## Rules we adopt early
 
-1. Never send a key to any peer.
+1. Never send a vault key or recovery material to any peer. A subscription service's own scoped peer identity key is separate and cannot decrypt vault data (ADR-0030).
 2. Never put the recovery phrase or raw root key in a QR code.
 3. Keep the public user identity stable across root rotation (ADR-0013).
 4. All crypto decisions documented in ADRs with alternatives considered.
 5. Use established, standards-track primitives (FIPS 203/204/205, X25519, Ed25519, Argon2id, AES-256-GCM); no custom cryptography, no home-made combiners beyond well-studied hybrid patterns (X25519MLKEM768-style).
 6. Every primitive sits behind the agility layer (ADR-0009).
-7. One identity, one keypair per device, all certified under the root, revocable individually.
+7. One identity, one keypair per user device, all certified under the root, revocable individually. Provider-operated storage peers use the separate scoped identity defined in ADR-0030.

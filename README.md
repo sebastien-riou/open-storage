@@ -36,7 +36,7 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0008: post-quantum cryptography from day one, hybrid schemes per EU guidance
 - ADR-0009: crypto-agility as a format and process requirement
 - ADR-0010: recovery phrase as root of trust; QR enrollment without raw root keys
-- ADR-0011: service providers may operate storage for subscribers; official app remains the client
+- ADR-0011: service providers may operate storage for subscribers; official app remains the client; single direct-peer model amended by ADR-0030
 - ADR-0012: selective sync with on-demand files; local complete-copy invariant amended by ADR-0029
 - ADR-0013: discovery-only directory servers with signed pseudonymous identity records and a stable user identity key
 - ADR-0014: negotiable replication and integrity-checking policy
@@ -48,6 +48,7 @@ See [ADR index](adr/0001-record-architecture-decisions.md). Notable decisions:
 - ADR-0022: failure-domain-aware replica placement
 - ADR-0023: registry-issued failure-domain IDs and independent attestation for strict external placement
 - ADR-0029: phone-only setups require a remote storage provider and barter participation, without a complete copy on the phone
+- ADR-0030: subscription services run the open-storage peer agent, join barter directly, and transfer bulk data without phone relay
 
 ## Feasibility spikes
 

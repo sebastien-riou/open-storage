@@ -26,15 +26,15 @@ Status: draft
 
 - The user's devices are trusted at the moment of encryption/decryption. If a device is fully compromised while unlocked, we do not defend against live extraction (out of scope for v1).
 - Peers storing shards are NOT trusted: never trusted with plaintext, never trusted for challenge answers without verification design, never trusted for durability alone (redundancy handles that).
-- Commercial providers and directory operators are not trusted for content or keys. Directory records are verified with user signatures.
+- Commercial providers and directory operators are not trusted for content, vault keys, or recovery material. A subscription service may hold its own scoped peer identity key, which cannot decrypt vault data (ADR-0030). Directory records are verified with user signatures.
 - We do not defend against a global traffic-analysis adversary in v1.
 
 ## Trust boundaries
 
 1. Device boundary: everything inside a device is trusted; everything crossing it is encrypted.
 2. Peer boundary: shards are opaque blobs; peers only learn approximate volume and timing.
-3. Provider boundary (ADR-0011): provider infrastructure additionally learns which subscriber stores what volume and when, and the subscriber connection graph. Accepted trade-off, mitigations listed in docs/10.
-4. Directory boundary (ADR-0013): directory operators learn identities, addresses, queries, and potentially sharing relationships, never data or private keys. Signed records prevent undetected modification.
+3. Provider boundary (ADR-0011, ADR-0030): provider infrastructure additionally learns which subscriber stores what volume and when, and the subscriber connection graph. Its scoped peer identity key is separate from vault keys. Accepted trade-off, mitigations listed in docs/10.
+4. Directory boundary (ADR-0013): directory operators learn identities, addresses, queries, and potentially sharing relationships, never data, vault keys, or recovery material. Signed records prevent undetected modification.
 
 ## Open questions
 

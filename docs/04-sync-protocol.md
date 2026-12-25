@@ -1,6 +1,6 @@
-# 04 - Sync protocol (own devices)
+# 04 - Sync protocol and storage transfer
 
-Status: draft
+Status: draft. Direct storage-peer bulk transfer is defined by ADR-0030.
 
 ## Model
 
@@ -9,6 +9,10 @@ Status: draft
 - Selective sync (ADR-0012) allows some devices to keep only online-only placeholders instead of all content.
 - Chunk format and identifiers are defined in ADR-0015. Per-device presence is local cache metadata, not part of the signed vault manifest.
 - Conflict resolution is defined in ADR-0021, which supersedes ADR-0017: ancestry-based versioned last-writer-wins with deterministic tie-breakers and conflict copies.
+
+## Storage peer bulk transfer
+
+Under ADR-0030, a supported subscription service and other storage peers can transfer encrypted bulk data, replicate, repair, and participate in barter directly. The phone is not a relay for these peer-to-peer transfers. User-initiated on-demand downloads to the phone remain a separate path for local use.
 
 ## Device states and recoverability
 
@@ -19,7 +23,7 @@ Each file or folder has a per-device state:
 
 When another user-owned device or home node is available, the primary full-copy device defaults to available offline and other devices default existing content to online-only. A phone-only setup defaults existing content to online-only and does not designate the phone as a complete copy. Users can mark files or folders available offline on any device.
 
-The app protects recoverability rather than requiring a complete copy on every setup. For setups with a user-owned complete copy, selective sync must never silently remove the last one. A phone-only setup must enroll a remote storage provider and participate in barter exchange under ADR-0029, and the vault must remain recoverable from that remote placement.
+The app protects recoverability rather than requiring a complete copy on every setup. For setups with a user-owned complete copy, selective sync must never silently remove the last one. A phone-only setup must enroll a supported remote storage provider and participate in barter exchange under ADR-0029 and ADR-0030, and the vault must remain recoverable from that remote placement.
 
 ## Change detection
 
@@ -29,10 +33,10 @@ The app protects recoverability rather than requiring a complete copy on every s
 
 ## Selective sync behavior
 
-- **Online-only files**: opening a file fetches missing chunk blobs from any reachable peer using the normal verified chunk protocol. Downloads can be cancelled and resumed. Offline devices show a placeholder and cannot edit the file.
+- **Online-only files**: opening a file fetches missing chunk blobs from any reachable peer using the normal verified chunk protocol. Downloads can be cancelled and resumed. Offline devices show a placeholder and cannot edit the file. This user-initiated on-demand download is distinct from direct peer-to-peer bulk transfer, replication, repair, and barter under ADR-0030, which do not require the phone to relay data.
 - **Available offline files**: chunks remain local and synchronize automatically when the device is online.
 - **Creating or editing**: requires local chunks. An online-only file must be downloaded first; if it cannot be downloaded, editing is blocked.
-- **Eviction**: only online-only cached chunks may be evicted for disk pressure or a manual free-up-space action. Available offline content is never automatically evicted, and the required recoverable placement is protected. Phone-only setups follow ADR-0029 instead of requiring a phone complete copy.
+- **Eviction**: only online-only cached chunks may be evicted for disk pressure or a manual free-up-space action. Available offline content is never automatically evicted, and the required recoverable placement is protected. Phone-only setups follow ADR-0029 and ADR-0030 instead of requiring a phone complete copy.
 
 ## Conflict resolution (ADR-0021, superseding ADR-0017)
 
@@ -64,6 +68,7 @@ The app protects recoverability rather than requiring a complete copy on every s
 - Default selective-sync UI: per folder, per file, or both.
 - Automatic eviction thresholds and whether users can disable them.
 - Whether the home node should be the preferred primary full-copy device when present.
+- Delegation of autonomous repair and barter decisions to a subscription service while the phone is offline (ADR-0030).
 - Version and conflict-copy retention policy.
 - Mobile provider choice and minimum OS versions: Android `DocumentsProvider` and the iOS File Provider extension type.
 - Third-party explorer and editor compatibility with each mobile provider.

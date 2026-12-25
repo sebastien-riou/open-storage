@@ -1,10 +1,12 @@
 # 12 - Failure-domain placement metadata and records
 
-Status: draft. Implements ADR-0022 and ADR-0023, with phone-only placement amended by ADR-0029. Logical schema; canonical wire encoding is in docs/13.
+Status: draft. Implements ADR-0022 and ADR-0023, with phone-only placement amended by ADR-0029 and the direct peer service model in ADR-0030. Logical schema; canonical wire encoding is in docs/13.
 
 ## Scope
 
 ADR-0022 requires distinct failure domains for replicas when strict placement is requested. This document defines the logical fields for peer advertisements, domain attestations, placement requests, and placement records. It does not change chunk format v1 (ADR-0015) or the signed vault manifest.
+
+Subscription service peers use the scoped storage-peer identity defined in ADR-0030. That identity authenticates storage and barter operations but carries no vault keys or recovery material.
 
 See [spike S9](../spikes/S9/README.md), [spike S10](../spikes/S10/README.md), and [spike S11](../spikes/S11/README.md) for correlated-failure durability results.
 

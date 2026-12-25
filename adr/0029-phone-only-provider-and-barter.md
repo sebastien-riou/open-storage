@@ -1,6 +1,6 @@
 # ADR-0029: Phone-only setups require provider storage and barter participation
 
-Status: accepted
+Status: accepted; direct peer subscription model amended by ADR-0030
 
 Supersedes: ADR-0028
 Amends: ADR-0003, ADR-0004, ADR-0011, ADR-0012, ADR-0018, ADR-0022, ADR-0023

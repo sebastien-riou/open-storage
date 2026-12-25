@@ -1,6 +1,6 @@
 # 07 - MVP scope
 
-Status: draft. ADR-0029 requires a remote storage provider and barter participation for phone-only durable setups, without requiring a complete copy on the phone.
+Status: draft. ADR-0029 requires a remote storage provider and barter participation for phone-only durable setups, without requiring a complete copy on the phone. ADR-0030 defines the single direct-peer subscription service model.
 
 ## MVP (v1): private multi-device sync + selective sync + snapshot sharing
 
@@ -22,13 +22,13 @@ Status: draft. ADR-0029 requires a remote storage provider and barter participat
 *   Identity share, read-only (ADR-0007, docs/09): wrap folder key to the stable user identity public key, signed invitations, P2P pull, revocation by rotation.
 *   Directory-based discovery (ADR-0013): independent directory servers listed on the official website, signed pseudonymous identity records, custom and multiple directories, no project-run directory requirement.
 *   Placement and checking policy (ADR-0014): default replication and checking profile, user overrides, node limits, and negotiation without silent downgrade.
-*   Remote storage subscription onboarding and phone-only barter participation (ADR-0011, ADR-0029): managed storage plus reciprocal storage sharing are mandatory for phone-only durable setups, with provider list, account linking, scoped identity, and independent replica placement.
+*   Remote storage subscription onboarding and phone-only barter participation (ADR-0011, ADR-0029, ADR-0030): the single supported service runs the open-storage peer agent, participates directly in barter, and transfers bulk data directly between storage peers without phone relay. Managed storage plus reciprocal storage sharing are mandatory for phone-only durable setups, with provider list, account linking, scoped service identity, and independent replica placement.
 
-Explicitly NOT in MVP: live app-to-app sharing, read-write shared folders, public links, erasure coding across external peers, reputation, challenge protocol against external peers, native apps embedded in operator box firmware (Livebox, SFR, Bouygues: closed platforms), remote storage subscription onboarding, phone-only barter participation. The bookkeeping and placement layers are interfaces with local-only implementations (own devices as peers).
+Explicitly NOT in MVP: live app-to-app sharing, read-write shared folders, public links, erasure coding across external peers, reputation, challenge protocol against external peers, native apps embedded in operator box firmware (Livebox, SFR, Bouygues: closed platforms), remote storage subscription onboarding, phone-only barter participation, and provider API, discovery/relay-only, or phone-proxied subscription models. The bookkeeping and placement layers are interfaces with local-only implementations (own devices as peers).
 
 ## Why sync-first still holds
 
-*   It is a complete, useful sync product on its own for users with other own devices; selective sync and snapshot sharing add reach without new protocol. Durable phone-only setup follows the later-phase provider and barter requirements in ADR-0029.
+*   It is a complete, useful sync product on its own for users with other own devices; selective sync and snapshot sharing add reach without new protocol. Durable phone-only setup follows the later-phase provider and barter requirements in ADR-0029 and ADR-0030.
 *   It de-risks the hardest shared infrastructure (chunk store, keys, sync, mobile background execution).
 *   Live sharing then reuses the same chunk store, key wrapping, and transport.
 

@@ -1,6 +1,6 @@
 # 11 - Durability model and reference scenarios
 
-Status: draft
+Status: draft. Phone-only placement and direct peer repair are amended by ADR-0029 and ADR-0030.
 
 ## Requirement form
 
@@ -18,7 +18,7 @@ These are inputs to the model, not design decisions.
 - Chunk size and chunk count (ADR-0015).
 - Replication factor and checking policy (ADR-0014 and ADR-0018).
 - Heartbeat and integrity-check intervals.
-- Repair time and repair policy.
+- Repair time and repair policy, including direct storage-peer repair under ADR-0030.
 - Erasure coding or replication.
 - Placement independence between peers, requested as distinct failure domains under ADR-0022.
 
@@ -45,7 +45,7 @@ These are planning assumptions, not measurements or guarantees. Vault size and p
 
 ## Spike S5 result and default
 
-See [spike S5](../spikes/S5/README.md). The planning model validates against analytical and Monte Carlo checks. Under the provisional 0.1% annual vault-loss target, ADR-0018 sets the default to 4 remote replicas plus the user's complete copy when such a copy exists. This covers all modeled 7-day-repair reference scenarios. The large scenario with 30-day repair requires 5 remote replicas; users can request higher replication or explicitly accept a weaker policy. Phone-only setups without a local complete copy follow ADR-0029 and require a separate replication and durability review; this planning result is not carried over to them. This remains a scenario-based planning result, not a durability guarantee.
+See [spike S5](../spikes/S5/README.md). The planning model validates against analytical and Monte Carlo checks. Under the provisional 0.1% annual vault-loss target, ADR-0018 sets the default to 4 remote replicas plus the user's complete copy when such a copy exists. This covers all modeled 7-day-repair reference scenarios. The large scenario with 30-day repair requires 5 remote replicas; users can request higher replication or explicitly accept a weaker policy. Phone-only setups without a local complete copy follow ADR-0029 and ADR-0030 and require a separate replication and durability review; this planning result is not carried over to them. This remains a scenario-based planning result, not a durability guarantee.
 
 ## Spike S9 result: correlated domains
 
@@ -62,7 +62,7 @@ See [spike S11](../spikes/S11/README.md). In a small-vault event-driven stress m
 ## Open questions
 
 - Final numerical durability target for each reference scenario; the 0.1% target used by S5 is still provisional.
-- Phone-only replication and durability without a local complete copy (ADR-0029).
+- Phone-only replication and durability without a local complete copy, including direct service-to-barter repair while the phone is offline (ADR-0029, ADR-0030).
 - Actual peer churn telemetry, if available. If unavailable, use conservative planning scenarios.
 - Peer correlation and provider concentration, including registry operation, attestation staleness, and residual collusion risk under ADR-0023.
 - Analytical full-size vault model for cross-chunk correlated durability with repair (S11).
